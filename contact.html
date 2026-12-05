@@ -8,7 +8,7 @@
   :root{--bg:#0A0908;--card:#1A1714;--line:rgba(255,255,255,.12);--text:#F2EDE6;--muted:#A99F94;--brown:#8A7A6A;--cream:#E8E0D5}
   body.light{--bg:#E8E0D5;--card:#FFFFFF;--line:rgba(0,0,0,.12);--text:#0A0908;--muted:#5A534B;--brown:#6B5D4F;--cream:#0A0908}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;padding-bottom:84px;transition:.3s}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;transition:.3s}
   a{text-decoration:none;color:inherit}
   h1,h2,h3{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase}
   .bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 10%, rgba(138,122,106,.22), transparent 45%),radial-gradient(circle at 90% 90%, rgba(0,0,0,.6), transparent 50%),var(--bg)}
@@ -28,7 +28,12 @@
   .eyebrow{display:inline-block;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
   .hero h1{font-size:64px;line-height:.9;margin:18px 0 10px}.hero h1 span{color:var(--brown)}
   .hero p{color:var(--muted);font-size:14px;max-width:600px;margin:0 auto;line-height:1.7}
-  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;margin-top:18px;align-items:start}
+  .bitaw{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;margin-top:18px}
+  .bitaw .kicker{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--brown)}
+  .bitaw #bitawText{font-family:Impact,sans-serif;font-size:28px;line-height:1.15;text-transform:uppercase;margin:12px 0 6px}
+  .bitaw #bitawSub{font-size:12px;color:var(--muted)}
+  .bitaw button{margin-top:14px;background:var(--text);color:var(--bg);border:none;padding:12px 24px;border-radius:999px;font-weight:900;font-size:12px;cursor:pointer;font-family:inherit}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;margin-top:14px;align-items:start}
   .left-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
   .left-card h2{font-size:28px;line-height:1;margin-bottom:8px}.left-card h2 span{color:var(--brown)}
   .left-card p{font-size:13px;color:var(--muted);line-height:1.7}
@@ -37,7 +42,6 @@
   .social-row a .ico{width:40px;height:40px;border-radius:50%;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;font-weight:900}
   .social-row a b{font-family:'Segoe UI',sans-serif;font-size:13px;text-transform:none;letter-spacing:0;line-height:1.2}.social-row a span{font-size:11px;color:var(--muted);display:block;margin-top:1px}
   .social-row a .arr{margin-left:auto;font-weight:900}
-  .copy-note{font-size:11px;color:var(--muted);margin-top:12px;text-align:center}
   .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
   .form-card h3{font-size:20px;margin-bottom:4px}.form-card p{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6}
   .form-card label{font-size:11px;font-weight:900;letter-spacing:1px;display:block;margin:10px 0 6px}
@@ -59,93 +63,26 @@
 <div class="topbar">
   <div class="logo">MADG<span>'S WEBSITE</span></div>
   <nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
-  <div class="top-actions">
-    <button class="mode-btn" onclick="toggleMode()" id="modeBtn">☀</button>
-    <a class="top-cta" href="contact.html">SAY HI →</a>
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  </div>
+  <div class="top-actions"><button class="mode-btn" onclick="toggleMode()" id="modeBtn">☀</button><a class="top-cta" href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
 </div>
 <div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html" class="active">CONTACT</a></div>
-
 <div class="wrap">
-  <div class="hero">
-    <span class="eyebrow">Contact • Say Hi Kay Tonet</span>
-    <h1>Message <span>Mo Ako</span></h1>
-    <p>Maangas man ako sa website, mabait naman ako mag-reply. Message mo ako — pag free ako, reply ako agad.</p>
-  </div>
-
+  <div class="hero"><span class="eyebrow">Contact • Say Hi Kay Tonet</span><h1>Message <span>Mo Ako</span></h1><p>Maangas man ako sa website, mabait naman ako mag-reply. Message mo ako — pag free ako, reply ako agad.</p></div>
+  <div class="bitaw"><span class="kicker">NEW FEATURE — WALANG MUSIC, BITAW LANG</span><div id="bitawText">MAANGAS, MAY BITAW, MABAIT.</div><div id="bitawSub">— Tonet's motto. Pindutin mo para sa ibang bitaw.</div><button onclick="nextBitaw()">ANOTHER BITAW →</button></div>
   <div class="contact-grid">
-    <div class="left-card">
-      <h2>Find Me<br><span>Here</span></h2>
-      <p>Pinaka-mabilis ako ma-contact sa FB at IG. Yung email, for school / formal lang.</p>
-      <div class="social-row">
-        <a href="https://www.facebook.com/share/1UMk9cEsT7/" target="_blank" rel="noopener"><span class="ico">f</span><span><b>Facebook</b><span>Maria Antonette De Guzman</span></span><span class="arr">→</span></a>
-        <a href="https://www.instagram.com/_gzria" target="_blank" rel="noopener"><span class="ico">◉</span><span><b>Instagram</b><span>@_gzria</span></span><span class="arr">→</span></a>
-        <a href="mailto:deguzmanmariaantonette44@gmail.com"><span class="ico">@</span><span><b>Email</b><span>deguzmanmariaantonette44@gmail.com</span></span><span class="arr">→</span></a>
-      </div>
-      <p class="copy-note">Tip: Click mo yung card para ma-open yung FB / IG / Email ni Tonet.</p>
-    </div>
-
-    <div class="form-card">
-      <h3>Send A Message</h3>
-      <p>Fill up mo to — mag-o-open siya ng Gmail mo, naka-address na kay Tonet. Hindi to fake submit.</p>
-      <label>YOUR NAME</label>
-      <input id="cName" placeholder="Hal. Juan Dela Cruz">
-      <label>TOPIC</label>
-      <select id="cTopic"><option>Just saying hi 👋</option><option>About school / group work</option><option>About my website</option><option>Collab / Invite</option><option>Other</option></select>
-      <label>YOUR MESSAGE</label>
-      <textarea id="cMsg" placeholder="Hi Tonet! Gusto ko lang sabihin na..."></textarea>
-      <button onclick="sendMsg()">SEND VIA EMAIL →</button>
-      <div class="success" id="successBox">Ready na! Nag-open na yung Gmail mo — pindutin mo lang Send doon. Salamat sa pag-message kay Tonet! 🥰</div>
-      <div class="alt">Ayaw mag-open? Email mo na lang direct: <a href="mailto:deguzmanmariaantonette44@gmail.com">deguzmanmariaantonette44@gmail.com</a></div>
-    </div>
+    <div class="left-card"><h2>Find Me<br><span>Here</span></h2><p>Pinaka-mabilis ako ma-contact sa FB at IG. Yung email, for school / formal lang.</p><div class="social-row"><a href="https://www.facebook.com/share/1UMk9cEsT7/" target="_blank" rel="noopener"><span class="ico">f</span><span><b>Facebook</b><span>Maria Antonette De Guzman</span></span><span class="arr">→</span></a><a href="https://www.instagram.com/_gzria" target="_blank" rel="noopener"><span class="ico">◉</span><span><b>Instagram</b><span>@_gzria</span></span><span class="arr">→</span></a><a href="mailto:deguzmanmariaantonette44@gmail.com"><span class="ico">@</span><span><b>Email</b><span>deguzmanmariaantonette44@gmail.com</span></span><span class="arr">→</span></a></div></div>
+    <div class="form-card"><h3>Send A Message</h3><p>Fill up mo to — mag-o-open siya ng Gmail mo, naka-address na kay Tonet. Hindi to fake submit.</p><label>YOUR NAME</label><input id="cName" placeholder="Hal. Juan Dela Cruz"><label>TOPIC</label><select id="cTopic"><option>Just saying hi 👋</option><option>About school / group work</option><option>About my website</option><option>Collab / Invite</option><option>Other</option></select><label>YOUR MESSAGE</label><textarea id="cMsg" placeholder="Hi Tonet! Gusto ko lang sabihin na..."></textarea><button onclick="sendMsg()">SEND VIA EMAIL →</button><div class="success" id="successBox">Ready na! Nag-open na yung Gmail mo — pindutin mo lang Send doon. Salamat sa pag-message kay Tonet! 🥰</div><div class="alt">Ayaw mag-open? Email mo na lang direct: <a href="mailto:deguzmanmariaantonette44@gmail.com">deguzmanmariaantonette44@gmail.com</a></div></div>
   </div>
 </div>
-
 <footer>© 2026 Maria Antonette C. De Guzman • MADG'S WEBSITE • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a><br><br><a href="secret.html" style="color:var(--muted);font-weight:400;font-size:10px">•</a></footer>
-
-<div id="globalPlayer" style="position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,calc(100% - 24px));z-index:999;background:#1A1714;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
-  <img src="dp.jpg" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0">
-  <div style="flex:1;min-width:0">
-    <div id="gTitle" style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff">Song 1</div>
-    <div id="gArtist" style="font-size:11px;color:#A99F94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Artist</div>
-    <div style="height:3px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-top:4px;cursor:pointer" onclick="gSeek(event)"><i id="gBar" style="display:block;height:100%;width:0%;background:#8A7A6A"></i></div>
-  </div>
-  <button onclick="gPrev()" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;flex-shrink:0">⏮</button>
-  <button id="gPlayBtn" onclick="gToggle()" style="width:42px;height:42px;border-radius:50%;background:#fff;color:#0A0908;border:none;font-size:16px;cursor:pointer;flex-shrink:0">▶</button>
-  <button onclick="gNext()" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;flex-shrink:0">⏭</button>
-  <audio id="gAudio" preload="metadata"><source id="gSource" src="song1.mp3" type="audio/mpeg"></audio>
-</div>
-
 <script>
   function toggleMode(){document.body.classList.toggle('light');document.getElementById('modeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀';try{localStorage.setItem('madg_mode',document.body.classList.contains('light')?'light':'dark');}catch(e){}}
   try{if(localStorage.getItem('madg_mode')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').textContent='🌙';}}catch(e){}
   function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
   document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu'),b=document.querySelector('.menu-btn');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))m.classList.remove('open');});
-  function sendMsg(){
-    var name=document.getElementById('cName').value.trim();
-    var topic=document.getElementById('cTopic').value;
-    var msg=document.getElementById('cMsg').value.trim();
-    if(!name||!msg){alert('Lagyan mo muna ng name at message!');return;}
-    var subject=encodeURIComponent('['+topic+'] Message from '+name+' via MADG Website');
-    var body=encodeURIComponent('Hi Tonet!\n\n'+msg+'\n\n— '+name);
-    window.location.href='mailto:deguzmanmariaantonette44@gmail.com?subject='+subject+'&body='+body;
-    document.getElementById('successBox').classList.add('show');
-  }
-  var gSongs=[{file:"song1.mp3",title:"Song 1 — Palitan mo ng title",artist:"Artist"},{file:"song2.mp3",title:"Song 2 — Palitan mo ng title",artist:"Artist"},{file:"song3.mp3",title:"Song 3 — Palitan mo ng title",artist:"Artist"}];
-  var gAudio=document.getElementById('gAudio'),gSource=document.getElementById('gSource'),gPlayBtn=document.getElementById('gPlayBtn'),gTitle=document.getElementById('gTitle'),gArtist=document.getElementById('gArtist'),gBar=document.getElementById('gBar');
-  var gCurrent=0;
-  function gUpdate(){gTitle.textContent=gSongs[gCurrent].title;gArtist.textContent=gSongs[gCurrent].artist;}
-  function gSave(){try{localStorage.setItem('madg_song',gCurrent);localStorage.setItem('madg_time',gAudio.currentTime);localStorage.setItem('madg_playing',gAudio.paused?'0':'1');}catch(e){}}
-  function gLoad(i,a){gCurrent=(i+gSongs.length)%gSongs.length;gSource.src=gSongs[gCurrent].file;gAudio.load();gUpdate();gSave();if(a)gAudio.play();}
-  function gToggle(){if(gAudio.paused)gAudio.play();else gAudio.pause();gSave();}
-  function gNext(){gLoad(gCurrent+1,true);}function gPrev(){gLoad(gCurrent-1,true);}
-  function gSeek(e){var r=e.currentTarget.getBoundingClientRect();var p=(e.clientX-r.left)/r.width;if(gAudio.duration)gAudio.currentTime=p*gAudio.duration;}
-  gAudio.addEventListener('timeupdate',function(){if(gAudio.duration)gBar.style.width=(gAudio.currentTime/gAudio.duration*100)+'%';gSave();});
-  gAudio.addEventListener('ended',function(){gNext();});
-  gAudio.addEventListener('play',function(){gPlayBtn.textContent='⏸';gSave();});
-  gAudio.addEventListener('pause',function(){gPlayBtn.textContent='▶';gSave();});
-  try{var s=localStorage.getItem('madg_song'),t=localStorage.getItem('madg_time'),p=localStorage.getItem('madg_playing');if(s!==null){gCurrent=parseInt(s);gSource.src=gSongs[gCurrent].file;gAudio.load();gUpdate();gAudio.addEventListener('loadedmetadata',function(){if(t)gAudio.currentTime=parseFloat(t);if(p==='1')gAudio.play();},{once:true});}else{gUpdate();}}catch(e){gUpdate();}
+  var bitaws=[{t:"MAANGAS, MAY BITAW, MABAIT.",s:"— Tonet's motto."},{t:"SOLITUDE, NOT BEING LONELY.",s:"— Enjoy ko yung sarili kong company."},{t:"AY GANITO PALA SI TONET.",s:"— Yan yung gusto kong ma-realize mo."},{t:"JACK-OF-ALL-TRADES, MASTER OF NONE.",s:"— At proud ako dun."},{t:"SERYOSO AKO PAG LUMALABAN PARA SA GUSTO KO.",s:"— Ambivert ako, pero pag laban, laban."},{t:"FUTURE ENGINEER.",s:"— Para makabawi kay Mama at Papa."}];
+  var bi=0;function nextBitaw(){bi=(bi+1)%bitaws.length;document.getElementById('bitawText').textContent=bitaws[bi].t;document.getElementById('bitawSub').textContent=bitaws[bi].s;}
+  function sendMsg(){var name=document.getElementById('cName').value.trim();var topic=document.getElementById('cTopic').value;var msg=document.getElementById('cMsg').value.trim();if(!name||!msg){alert('Lagyan mo muna ng name at message!');return;}var subject=encodeURIComponent('['+topic+'] Message from '+name+' via MADG Website');var body=encodeURIComponent('Hi Tonet!\n\n'+msg+'\n\n— '+name);window.location.href='mailto:deguzmanmariaantonette44@gmail.com?subject='+subject+'&body='+body;document.getElementById('successBox').classList.add('show');}
 </script>
 </body>
 </html>
