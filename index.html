@@ -5,100 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MADG'S WEBSITE — Tonet</title>
 <style>
-  :root{--bg:#0A0908;--card:#151210;--line:#2A251F;--text:#F5EFE6;--muted:#A99F94;--accent:#C9A86A;--red:#FF3B30;--border:3px solid #F5EFE6}
-  body.light{--bg:#EDE6DA;--card:#FFFFFF;--line:#0A0908;--text:#0A0908;--muted:#5A534B;--accent:#8A6D2B;--red:#FF3B30;--border:3px solid #0A0908}
+  :root{--bg:#0A0908;--card:#151210;--line:#2A251F;--text:#F5EFE6;--muted:#8E8680;--faint:#5A534B;--accent:#C9A86A;--red:#FF3B30;--border:3px solid #F5EFE6}
+  body.light{--bg:#EDE6DA;--card:#FFFFFF;--line:#0A0908;--text:#0A0908;--muted:#6B655E;--faint:#A8A094;--accent:#8A6D2B;--red:#FF3B30;--border:3px solid #0A0908}
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;transition:.2s}
   a{text-decoration:none;color:inherit}
-  .top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:2px solid var(--text);display:flex;align-items:stretch;justify-content:space-between;height:56px}
-  .top .brand{padding:0 16px;display:flex;align-items:center;gap:10px;border-right:2px solid var(--text);font-family:Impact,'Arial Black',sans-serif;font-size:20px;letter-spacing:1px;white-space:nowrap}
-  .top .brand small{font-family:Arial,sans-serif;font-size:9px;font-weight:900;letter-spacing:2px;background:var(--accent);color:#0A0908;padding:4px 6px}
-  .top nav{display:flex;align-items:stretch;flex:1}
-  .top nav a{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;letter-spacing:1px;border-right:1px solid var(--line);white-space:nowrap;padding:0 8px}
-  .top nav a.active{background:var(--text);color:var(--bg)}
+  .top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:stretch;justify-content:space-between;height:52px}
+  .top .brand{padding:0 14px;display:flex;align-items:center;gap:8px;font-family:Impact,'Arial Black',sans-serif;font-size:16px;letter-spacing:1px;white-space:nowrap;font-weight:400}
+  .top .brand small{font-family:Arial,sans-serif;font-size:8px;font-weight:900;letter-spacing:2px;border:1px solid var(--line);padding:4px 6px;color:var(--muted)}
+  .top nav{display:flex;align-items:stretch;flex:1;justify-content:center}
+  .top nav a{padding:0 14px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);white-space:nowrap}
+  .top nav a.active{color:var(--text);border-bottom:2px solid var(--text)}
   .top .actions{display:flex;align-items:stretch}
-  .top .actions button,.top .actions a{width:56px;display:flex;align-items:center;justify-content:center;border-left:2px solid var(--text);background:transparent;color:var(--text);font-size:18px;cursor:pointer;font-weight:900}
-  .top .actions a{font-size:11px;letter-spacing:1px;background:var(--accent);color:#0A0908}
+  .top .actions button,.top .actions a{width:52px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);background:transparent;color:var(--text);font-size:16px;cursor:pointer;font-weight:900}
+  .top .actions a{font-size:10px;letter-spacing:1px;background:var(--text);color:var(--bg);width:auto;padding:0 14px}
   .menu-btn{display:none!important}
-  .mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:2px solid var(--text)}
+  .mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--line)}
   .mobile-menu.open{display:block}.mobile-menu a{display:block;padding:16px;border-bottom:1px solid var(--line);font-weight:900;font-size:14px}
-  .marquee{overflow:hidden;white-space:nowrap;background:var(--accent);color:#0A0908;border-bottom:2px solid var(--text);padding:7px 0;font-family:Impact,sans-serif;font-size:16px;letter-spacing:2px}
-  .marquee span{display:inline-block;animation:scroll 14s linear infinite}
-  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
-  .shy{padding:110px 0 30px;text-align:center}
-  .shy .small{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
-  .shy h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.2;margin:16px auto 0;max-width:720px;letter-spacing:0;text-transform:none}
-  .shy h1 b{font-family:Impact,sans-serif;letter-spacing:0}
-  .shy p{font-size:13px;color:var(--muted);line-height:1.8;max-width:520px;margin:14px auto 0}
-  .shy .hint{margin-top:18px;display:inline-block;border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px}
-  .shy .hint i{font-style:normal;color:var(--accent)}
-  .reveal{border:3px solid var(--text);background:var(--card);margin-top:10px}
-  .reveal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:3px solid var(--text);font-size:11px;font-weight:900;letter-spacing:2px}
-  .reveal-top b{background:var(--red);color:#fff;padding:5px 9px}
-  .reveal h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(100px,20vw,210px);line-height:.78;letter-spacing:-3px;text-transform:uppercase;text-align:center;padding:18px 0 6px}
-  .reveal h2 em{font-style:normal;color:var(--accent);display:block;font-size:clamp(34px,6vw,68px);letter-spacing:0;line-height:.9;margin-top:4px}
-  .reveal h2 i{font-style:normal;-webkit-text-stroke:2px var(--text);color:transparent}
-  .reveal p{font-size:13px;color:var(--muted);line-height:1.7;text-align:center;max-width:640px;margin:0 auto;padding:0 16px 18px}
-  .reveal p b{color:var(--text)}
-  .hero-row{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-top:3px solid var(--text);background:var(--card)}
-  .hero-left{padding:24px;border-right:3px solid var(--text)}
-  .hero-left h3{font-family:Impact,sans-serif;font-size:32px;line-height:.95;text-transform:uppercase}
-  .hero-left h3 span{color:var(--accent)}
-  .hero-left p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:12px;text-align:left}
-  .hero-left p b{color:var(--text)}
-  .hero-left .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-  .hero-left .btns a{padding:14px 20px;border:3px solid var(--text);font-weight:900;font-size:12px;letter-spacing:1px;background:var(--text);color:var(--bg)}
-  .hero-left .btns a.ghost{background:transparent;color:var(--text)}
-  .hero-left .mini{display:flex;gap:0;margin-top:20px;border-top:3px solid var(--text);padding-top:14px}
-  .hero-left .mini div{flex:1;text-align:center;border-right:1px solid var(--line)}
-  .hero-left .mini div:last-child{border-right:none}
-  .hero-left .mini b{font-family:Impact,sans-serif;font-size:22px;display:block}.hero-left .mini span{font-size:9px;font-weight:900;letter-spacing:1.5px;color:var(--muted)}
-  .hero-right{position:relative;overflow:hidden;background:#000;min-height:420px}
-  .hero-right img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.15);transform:rotate(1.5deg) scale(1.05);transition:.3s}
-  .hero-right:hover img{transform:rotate(0) scale(1);filter:grayscale(0)}
-  .tape{position:absolute;top:14px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--accent);color:#0A0908;font-weight:900;font-size:11px;letter-spacing:2px;padding:8px 14px;z-index:3}
-  .sticker{position:absolute;bottom:14px;left:14px;right:14px;background:var(--text);color:var(--bg);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:rotate(-1deg)}
-  .sticker b{font-family:Impact,sans-serif;font-size:18px;line-height:1}.sticker b span{font-family:Arial,sans-serif;font-size:11px;display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:2px}
-  .sticker span.pill{background:var(--red);color:#fff;font-weight:900;font-size:10px;padding:8px 10px;white-space:nowrap}
-  .manifesto{margin-top:32px;border:3px solid var(--text);padding:24px;background:var(--accent);color:#0A0908}
-  .manifesto .label{font-size:11px;font-weight:900;letter-spacing:3px}
-  .manifesto h3{font-family:Impact,sans-serif;font-size:clamp(32px,6vw,58px);line-height:.95;text-transform:uppercase;margin-top:8px}
-  .manifesto p{font-size:13px;font-weight:700;line-height:1.6;margin-top:10px;max-width:700px}
-  .section{margin-top:32px}
-  .section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid var(--text);padding-bottom:10px}
-  .section-head h2{font-family:Impact,sans-serif;font-size:32px;line-height:1}.section-head span{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-left:3px solid var(--text);border-bottom:3px solid var(--text)}
-  .grid a{border-right:3px solid var(--text);border-top:3px solid var(--text);padding:20px;display:block;background:var(--card)}
-  .grid a:hover{background:var(--text);color:var(--bg)}
-  .grid a:hover p{color:var(--bg)}
-  .grid a .num{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--accent)}
-  .grid a h3{font-family:Impact,sans-serif;font-size:24px;line-height:1;margin:10px 0 8px}
-  .grid a p{font-size:12px;color:var(--muted);line-height:1.6}
-  .grid a .go{font-size:11px;font-weight:900;margin-top:12px;display:block}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--text);margin-top:32px;background:var(--card)}
-  .two>div{padding:22px}.two>div:first-child{border-right:3px solid var(--text)}
-  .two .kicker{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--accent)}
-  .two h3{font-family:Impact,sans-serif;font-size:28px;line-height:1;margin:10px 0 8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .quiet{padding:120px 0 60px;max-width:760px;margin:0 auto}
+  .quiet .eyebrow{font-size:10px;letter-spacing:3px;color:var(--faint);font-weight:700}
+  .quiet h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.25;color:var(--text);margin-top:18px}
+  .quiet h1 span{color:var(--muted)}
+  .quiet p{font-size:13px;color:var(--muted);line-height:1.9;max-width:480px;margin-top:16px}
+  .quiet .line{width:36px;height:1px;background:var(--faint);margin-top:22px}
+  .quiet .meta{display:flex;gap:18px;margin-top:14px;font-size:10px;letter-spacing:1.5px;color:var(--faint);font-weight:700}
+  .middle{border-top:1px solid var(--line);padding:42px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+  .middle .photo{position:relative}
+  .middle .photo img{width:100%;height:420px;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.05);border:1px solid var(--line)}
+  .middle .photo .caption{margin-top:10px;font-size:10px;letter-spacing:1.5px;color:var(--faint);display:flex;justify-content:space-between}
+  .middle h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(42px,6vw,72px);line-height:.9;text-transform:uppercase;letter-spacing:-1px}
+  .middle h2 em{font-style:normal;color:var(--accent)}
+  .middle p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:14px;max-width:480px}
+  .middle p b{color:var(--text)}
+  .middle .links{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .middle .links a{padding:12px 18px;border:1px solid var(--text);font-size:11px;font-weight:900;letter-spacing:1px}
+  .middle .links a.solid{background:var(--text);color:var(--bg)}
+  .loud{margin-top:28px;border:3px solid var(--text);background:var(--card)}
+  .loud-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:3px solid var(--text)}
+  .loud-head b{font-family:Impact,sans-serif;font-size:20px;letter-spacing:1px}
+  .loud-head span{font-size:10px;font-weight:900;letter-spacing:2px;background:var(--red);color:#fff;padding:6px 10px}
+  .loud-body{padding:22px 18px}
+  .loud-body h3{font-family:Impact,sans-serif;font-size:clamp(30px,5vw,52px);line-height:.95;text-transform:uppercase}
+  .loud-body h3 i{font-style:normal;color:var(--accent)}
+  .loud-body p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px;max-width:680px}
+  .arena{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:3px solid var(--text);margin-top:22px}
+  .arena button{border-right:3px solid var(--text);border-bottom:3px solid var(--text);background:transparent;color:var(--text);padding:18px 12px;cursor:pointer;font-family:inherit;text-align:left}
+  .arena button:last-child{border-right:none}
+  .arena button b{font-family:Impact,sans-serif;font-size:18px;display:block;letter-spacing:.5px}
+  .arena button span{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+  .arena button.active{background:var(--text);color:var(--bg)}
+  .arena button.active span{color:var(--bg)}
+  .arena-result{padding:18px;border-top:3px solid var(--text);display:none}
+  .arena-result.show{display:block}
+  .arena-result .label{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--accent)}
+  .arena-result h4{font-family:Impact,sans-serif;font-size:28px;line-height:1;margin-top:8px;text-transform:uppercase}
+  .arena-result p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:8px;max-width:720px}
+  .arena-result p b{color:var(--text)}
+  .secret{margin-top:28px;border:1px dashed var(--faint);padding:18px;text-align:center}
+  .secret p{font-size:11px;color:var(--faint);letter-spacing:1px}
+  .secret a{font-size:11px;font-weight:900;letter-spacing:1px;border-bottom:1px solid var(--faint);padding-bottom:2px;color:var(--muted)}
+  .pages{margin-top:28px;display:grid;grid-template-columns:1fr 1fr 1fr;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pages a{border-right:1px solid var(--line);border-top:1px solid var(--line);padding:18px;display:block;background:var(--card)}
+  .pages a:hover{background:var(--text);color:var(--bg)}
+  .pages a:hover p{color:var(--bg)}
+  .pages a .num{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--accent)}
+  .pages a h3{font-size:17px;margin:8px 0 6px;font-weight:900}
+  .pages a p{font-size:12px;color:var(--muted);line-height:1.6}
+  .pages a .go{font-size:10px;font-weight:900;margin-top:10px;display:block;letter-spacing:1px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:28px;background:var(--card)}
+  .two>div{padding:20px}.two>div:first-child{border-right:1px solid var(--line)}
+  .two .kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--muted)}
+  .two h3{font-size:20px;margin:8px 0 6px}
   .two p{font-size:12px;color:var(--muted);line-height:1.6}
-  #bitawText{font-family:Impact,sans-serif;font-size:30px;line-height:1;text-transform:uppercase;margin:14px 0 6px}
-  .two button{width:100%;margin-top:12px;background:var(--text);color:var(--bg);border:none;padding:13px;font-weight:900;font-size:12px;letter-spacing:1px;cursor:pointer}
-  .two input,.two textarea{width:100%;padding:11px 13px;border:2px solid var(--text);background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;margin-bottom:8px;outline:none}
-  .guest-item{border:2px solid var(--text);padding:10px;margin-top:8px;background:var(--bg)}
+  .two button{width:100%;margin-top:12px;background:var(--text);color:var(--bg);border:none;padding:12px;font-weight:900;font-size:11px;letter-spacing:1px;cursor:pointer}
+  .two input,.two textarea{width:100%;padding:11px 13px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;margin-bottom:8px;outline:none}
+  .guest-item{border:1px solid var(--line);padding:10px;margin-top:8px;background:var(--bg)}
   .guest-item b{font-size:12px}.guest-item p{font-size:12px;margin-top:2px}
-  footer{margin-top:32px;border-top:3px solid var(--text);padding:20px 0 28px;text-align:center;font-size:11px;color:var(--muted)}
+  footer{margin-top:32px;border-top:1px solid var(--line);padding:20px 0 28px;text-align:center;font-size:11px;color:var(--muted)}
   footer a{color:var(--text);font-weight:900;margin:0 8px}
-  footer .big{font-family:Impact,sans-serif;font-size:44px;color:var(--text);letter-spacing:1px;margin-bottom:6px}
+  footer .big{font-family:Impact,sans-serif;font-size:32px;color:var(--text);letter-spacing:1px;margin-bottom:6px;font-weight:400}
   @media(max-width:900px){
     .top nav{display:none}.menu-btn{display:flex!important}
-    .top .brand{font-size:18px}.top .actions a{display:none}
-    .shy{padding:86px 0 24px}
-    .reveal h2{font-size:clamp(88px,20vw,140px)}
-    .hero-row{grid-template-columns:1fr !important}.hero-left{border-right:none !important;border-bottom:3px solid var(--text) !important}.hero-right{min-height:320px !important}
-    .grid{grid-template-columns:1fr 1fr !important}.two{grid-template-columns:1fr !important}.two>div:first-child{border-right:none !important;border-bottom:3px solid var(--text) !important}
-    .hero-left .btns a{flex:1;text-align:center}
+    .top .actions a{display:none}
+    .quiet{padding:96px 0 40px}
+    .middle{grid-template-columns:1fr !important;gap:20px}.middle .photo img{height:320px}
+    .arena{grid-template-columns:1fr !important}.arena button{border-right:none !important}
+    .pages{grid-template-columns:1fr 1fr !important}.two{grid-template-columns:1fr !important}.two>div:first-child{border-right:none !important;border-bottom:1px solid var(--line) !important}
   }
-  @media(max-width:520px){.grid{grid-template-columns:1fr !important}.reveal h2{font-size:82px !important}.manifesto h3{font-size:32px !important}.sticker{flex-direction:column;align-items:flex-start}.top .brand small{display:none}}
+  @media(max-width:520px){.pages{grid-template-columns:1fr !important}.top .brand small{display:none}}
 </style>
 </head>
 <body>
@@ -108,69 +103,73 @@
   <div class="actions"><button onclick="toggleMode()" id="modeBtn" title="Light / Dark">☀</button><a href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()" style="background:var(--text);color:var(--bg)">☰</button></div>
 </div>
 <div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
-<div class="marquee"><span>SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS • SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS •&nbsp;</span><span>SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS • SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS •&nbsp;</span></div>
 
 <div class="wrap">
-  <div class="shy">
-    <div class="small">Hi... Welcome To My Little Corner</div>
-    <h1>Hi... um, welcome?<br><b>Sorry, I am a little shy at first.</b></h1>
-    <p>I am not the loudest person in the room. I usually watch first. I listen first. But if you stay a little longer, you will see a different side of me.</p>
-    <div class="hint">Scroll down slowly <i>↓</i> — This is where it changes</div>
+  <div class="quiet">
+    <div class="eyebrow">Maria Antonette C. De Guzman — 17 — STEM 12</div>
+    <h1>Hi. Welcome to my website.<br><span>Take your time. Look around.</span></h1>
+    <p>I keep things simple here. No need to rush. If you stay a little longer, you will start to see more.</p>
+    <div class="line"></div>
+    <div class="meta"><span>EST. 2008</span><span>J. LIMPENGCO</span><span>PHILIPPINES</span></div>
   </div>
 
-  <div class="reveal">
-    <div class="reveal-top"><span>WAIT — KEEP SCROLLING</span><b>NOW YOU SEE ME</b></div>
-    <h2>MADG<i>'S</i><em>WEBSITE — TONET</em></h2>
-    <p>This is the real me. Not just shy. <b>Bold. Strong. Fearless when it matters.</b> I fight for what I want, and I do not back down easily.</p>
-    <div class="hero-row">
-      <div class="hero-left">
-        <h3>Maria Antonette<br><span>De Guzman</span></h3>
-        <p>Hello. I am <b>Tonet</b> — an ambivert. I am compassionate, but I am serious when I fight for what I want. I am a jack-of-all-trades, master of none — and I am proud of that.</p>
-        <div class="btns"><a href="about.html">MEET THE REAL TONET ↓</a><a class="ghost" href="gallery.html">GALLERY →</a></div>
-        <div class="mini"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM</b><span>12 - LIMPENGCO</span></div><div><b>ENGINEER</b><span>MY GOAL</span></div></div>
+  <div class="middle">
+    <div class="photo"><img src="dp.jpg" alt="Tonet"><div class="caption"><span>TONET — 001</span><span>SCROLL FOR MORE</span></div></div>
+    <div>
+      <h2>Maria<br>Antonette<br><em>De Guzman</em></h2>
+      <p>I am <b>Tonet</b>. An ambivert. I am compassionate, and I am serious when I fight for what I want. I am a jack-of-all-trades, master of none — and I am proud of that.</p>
+      <div class="links"><a class="solid" href="about.html">ABOUT →</a><a href="gallery.html">GALLERY →</a></div>
+    </div>
+  </div>
+
+  <div class="loud">
+    <div class="loud-head"><b>THE ARENA</b><span>TRY ME</span></div>
+    <div class="loud-body">
+      <h3>Pick One.<br><i>I Will Show You.</i></h3>
+      <p>This is the part she wanted. No music. No soft intro. Choose a topic and see how she handles it. This is where the quiet part ends.</p>
+      <div class="arena">
+        <button onclick="pickArena(0,this)"><b>MATH</b><span>Solving equations. Her favorite.</span></button>
+        <button onclick="pickArena(1,this)"><b>SPORTS</b><span>Volleyball. Badminton. Basketball. Chess.</span></button>
+        <button onclick="pickArena(2,this)"><b>GOAL</b><span>What she is fighting for.</span></button>
       </div>
-      <div class="hero-right">
-        <span class="tape">⚠ BOLD • HANDLE WITH CARE</span>
-        <img src="dp.jpg" alt="Tonet">
-        <div class="sticker"><b>TONET<span>Bold, strong, kind.</span></b><span class="pill">THIS IS REALLY ME</span></div>
+      <div class="arena-result" id="arenaResult">
+        <div class="label" id="arenaLabel">THE ARENA — MATH</div>
+        <h4 id="arenaTitle">Give Me A Hard Problem.</h4>
+        <p id="arenaText">I love solving math equations. It calms me. While others get stressed, I get focused. That is my kind of quiet — and my kind of power.</p>
       </div>
     </div>
   </div>
 
-  <div class="manifesto">
-    <div class="label">MANIFESTO — READ THIS BEFORE YOU JUDGE ME</div>
-    <h3>Solitude,<br>Not Being Lonely.</h3>
-    <p>I am jolly and bubbly most of the time, but I also love being alone sometimes. I enjoy my own company. This is a glimpse of how I navigate life just being truly myself. Stay and take a look around.</p>
+  <div class="secret">
+    <p>THERE IS MORE BELOW THE SURFACE. SOME PAGES ARE NOT LINKED HERE.</p>
+    <a href="secret.html">FIND THE HIDDEN PAGE →</a>
   </div>
 
-  <div class="section">
-    <div class="section-head"><h2>Where To Next?</h2><span>CHOOSE • 6 DOORS</span></div>
-    <div class="grid">
-      <a href="about.html"><span class="num">01 / ABOUT</span><h3>Meet Tonet</h3><p>Shy at first. Strong when it counts. This is the real story.</p><span class="go">ENTER →</span></a>
-      <a href="mil.html"><span class="num">02 / MIL</span><h3>Broadcast + Photo</h3><p>LimPunto and Photography Challenge. Media with meaning.</p><span class="go">ENTER →</span></a>
-      <a href="emtech.html"><span class="num">03 / EMTECH</span><h3>Scams To Wix</h3><p>6 activities. Each one taught me something real.</p><span class="go">ENTER →</span></a>
-      <a href="gallery.html"><span class="num">04 / GALLERY</span><h3>My Gallery</h3><p>Filter it. Click it. See the different sides of me.</p><span class="go">ENTER →</span></a>
-      <a href="community.html"><span class="num">05 / COMMUNITY</span><h3>My Circle</h3><p>The people around me. Plus a shoutout wall.</p><span class="go">ENTER →</span></a>
-      <a href="contact.html"><span class="num">06 / CONTACT</span><h3>Say Hi</h3><p>Message me. I reply when I am free.</p><span class="go">ENTER →</span></a>
-    </div>
+  <div class="pages">
+    <a href="mil.html"><span class="num">MIL</span><h3>Broadcast + Photo</h3><p>LimPunto and Photography Challenge.</p><span class="go">OPEN →</span></a>
+    <a href="emtech.html"><span class="num">EMTECH</span><h3>Scams To Wix</h3><p>6 activities. Each one taught me something real.</p><span class="go">OPEN →</span></a>
+    <a href="community.html"><span class="num">COMMUNITY</span><h3>My Circle</h3><p>The people around me. Plus a shoutout wall.</p><span class="go">OPEN →</span></a>
+    <a href="gallery.html"><span class="num">GALLERY</span><h3>My Gallery</h3><p>Filter it. Click it. See the different sides.</p><span class="go">OPEN →</span></a>
+    <a href="about.html"><span class="num">ABOUT</span><h3>About Tonet</h3><p>The full story, in her own words.</p><span class="go">OPEN →</span></a>
+    <a href="contact.html"><span class="num">CONTACT</span><h3>Say Hi</h3><p>Message me. I reply when I am free.</p><span class="go">OPEN →</span></a>
   </div>
 
   <div class="two">
     <div>
-      <span class="kicker">MY WORDS — NO MUSIC</span>
-      <h3>Press It. Feel It.</h3>
-      <div id="bitawText">BOLD, STRONG, KIND.</div>
-      <p id="bitawSub">— My motto. Press for another one.</p>
-      <button onclick="nextBitaw()">ANOTHER ONE →</button>
+      <span class="kicker">GUESTBOOK</span>
+      <h3>Leave A Message</h3>
+      <p>Leave a message for Tonet. She reads them all.</p>
+      <input id="guestName" placeholder="Your name">
+      <textarea id="guestMsg" rows="2" placeholder="Your message..."></textarea>
+      <button onclick="addGuest()">POST MESSAGE →</button>
+      <div id="guestEmpty" style="margin-top:10px;border:1px dashed var(--line);padding:12px;text-align:center;font-size:12px;color:var(--muted)">No messages yet. Be the first.</div>
+      <div id="guestList"></div>
     </div>
     <div>
-      <span class="kicker">GUESTBOOK — LEAVE A MESSAGE</span>
-      <h3>Leave A Message For Tonet</h3>
-      <input id="guestName" placeholder="Your name">
-      <textarea id="guestMsg" rows="2" placeholder="Your message for Tonet..."></textarea>
-      <button onclick="addGuest()">POST MESSAGE →</button>
-      <div id="guestEmpty" style="margin-top:10px;border:2px dashed var(--text);padding:12px;text-align:center;font-size:12px;color:var(--muted)">No messages yet. Be the first.</div>
-      <div id="guestList"></div>
+      <span class="kicker">WHAT SHE LOVES</span>
+      <h3>Small Things, Big Energy</h3>
+      <p>Solving math. Watching reels. Listening to music on Spotify. Swimming, cooking, dancing, singing. Volleyball, badminton, basketball, chess. A little bit of everything — that is the point.</p>
+      <button onclick="document.getElementById('arenaResult').classList.add('show');document.getElementById('arenaResult').scrollIntoView({behavior:'smooth'})">GO TO THE ARENA ↑</button>
     </div>
   </div>
 </div>
@@ -186,8 +185,20 @@
   try{if(localStorage.getItem('madg_mode')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').textContent='🌙';}}catch(e){}
   function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
   document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.top'))m.classList.remove('open');});
-  var bitaws=[{t:"BOLD, STRONG, KIND.",s:"— My motto."},{t:"SOLITUDE, NOT BEING LONELY.",s:"— I enjoy my own company."},{t:"THIS IS REALLY ME.",s:"— That is what I want you to realize."},{t:"JACK-OF-ALL-TRADES, MASTER OF NONE.",s:"— And I am proud of that."},{t:"I AM SERIOUS WHEN I FIGHT FOR WHAT I WANT.",s:"— I am shy, but I do not back down."},{t:"FUTURE ENGINEER.",s:"— To repay my parents for their sacrifices."}];
-  var bi=0;function nextBitaw(){bi=(bi+1)%bitaws.length;document.getElementById('bitawText').textContent=bitaws[bi].t;document.getElementById('bitawSub').textContent=bitaws[bi].s;}
+  var arenaData=[
+    {label:"THE ARENA — MATH",title:"Give Me A Hard Problem.",text:"I love solving math equations. It calms me. While others get stressed, I get focused. That is my kind of quiet — and my kind of power."},
+    {label:"THE ARENA — SPORTS",title:"I Do Not Back Down.",text:"Volleyball. Badminton. Basketball. Chess. I play them all. I may not be the best at one, but I will fight in every single one. Jack-of-all-trades is not a weakness. It is how I play."},
+    {label:"THE ARENA — GOAL",title:"I Am Fighting For My Parents.",text:"My goal is to become a successful engineer to repay my parents for all their sacrifices. That is why I do not give up. That is what I am fighting for."}
+  ];
+  function pickArena(i,btn){
+    document.querySelectorAll('.arena button').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    var r=document.getElementById('arenaResult');
+    document.getElementById('arenaLabel').textContent=arenaData[i].label;
+    document.getElementById('arenaTitle').textContent=arenaData[i].title;
+    document.getElementById('arenaText').textContent=arenaData[i].text;
+    r.classList.add('show');
+  }
   function addGuest(){
     var n=document.getElementById('guestName').value.trim(),m=document.getElementById('guestMsg').value.trim();
     if(!n||!m){alert('Please add your name and message first!');return;}
