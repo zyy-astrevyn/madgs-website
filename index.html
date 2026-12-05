@@ -3,44 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MADG'S WEBSITE — TONET</title>
+<title>MADG'S WEBSITE — Tonet</title>
 <style>
-  :root{--bg:#0A0908;--paper:#0A0908;--card:#151210;--line:#2A251F;--text:#F5EFE6;--muted:#A99F94;--accent:#C9A86A;--accent2:#FF3B30;--border:3px solid #F5EFE6}
-  body.light{--bg:#EDE6DA;--paper:#EDE6DA;--card:#FFFFFF;--line:#0A0908;--text:#0A0908;--muted:#5A534B;--accent:#8A6D2B;--accent2:#FF3B30;--border:3px solid #0A0908}
+  :root{--bg:#0A0908;--card:#151210;--line:#2A251F;--text:#F5EFE6;--muted:#A99F94;--accent:#C9A86A;--red:#FF3B30;--border:3px solid #F5EFE6}
+  body.light{--bg:#EDE6DA;--card:#FFFFFF;--line:#0A0908;--text:#0A0908;--muted:#5A534B;--accent:#8A6D2B;--red:#FF3B30;--border:3px solid #0A0908}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.4;transition:.2s}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;transition:.2s}
   a{text-decoration:none;color:inherit}
-  .noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;background-image:repeating-linear-gradient(0deg, transparent 0 2px, #fff 2px 3px)}
-  /* TOP BAR - HINDI NA PILL */
-  .top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:3px solid var(--text);display:flex;align-items:stretch;justify-content:space-between;height:58px}
-  .top .brand{padding:0 16px;display:flex;align-items:center;gap:10px;border-right:3px solid var(--text);font-family:Impact,'Arial Black',sans-serif;font-size:22px;letter-spacing:1px;white-space:nowrap}
+  .top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:2px solid var(--text);display:flex;align-items:stretch;justify-content:space-between;height:56px}
+  .top .brand{padding:0 16px;display:flex;align-items:center;gap:10px;border-right:2px solid var(--text);font-family:Impact,'Arial Black',sans-serif;font-size:20px;letter-spacing:1px;white-space:nowrap}
   .top .brand small{font-family:Arial,sans-serif;font-size:9px;font-weight:900;letter-spacing:2px;background:var(--accent);color:#0A0908;padding:4px 6px}
   .top nav{display:flex;align-items:stretch;flex:1}
   .top nav a{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;letter-spacing:1px;border-right:1px solid var(--line);white-space:nowrap;padding:0 8px}
   .top nav a.active{background:var(--text);color:var(--bg)}
   .top .actions{display:flex;align-items:stretch}
-  .top .actions button,.top .actions a{width:58px;display:flex;align-items:center;justify-content:center;border-left:3px solid var(--text);background:transparent;color:var(--text);font-size:18px;cursor:pointer;font-weight:900}
+  .top .actions button,.top .actions a{width:56px;display:flex;align-items:center;justify-content:center;border-left:2px solid var(--text);background:transparent;color:var(--text);font-size:18px;cursor:pointer;font-weight:900}
   .top .actions a{font-size:11px;letter-spacing:1px;background:var(--accent);color:#0A0908}
   .menu-btn{display:none!important}
-  .mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:3px solid var(--text)}
+  .mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:2px solid var(--text)}
   .mobile-menu.open{display:block}.mobile-menu a{display:block;padding:16px;border-bottom:1px solid var(--line);font-weight:900;font-size:14px}
-  /* MARQUEE */
-  .marquee{overflow:hidden;white-space:nowrap;background:var(--accent);color:#0A0908;border-bottom:3px solid var(--text);padding:8px 0;font-family:Impact,sans-serif;font-size:18px;letter-spacing:2px}
-  .marquee span{display:inline-block;animation:scroll 12s linear infinite}
+  .marquee{overflow:hidden;white-space:nowrap;background:var(--accent);color:#0A0908;border-bottom:2px solid var(--text);padding:7px 0;font-family:Impact,sans-serif;font-size:16px;letter-spacing:2px}
+  .marquee span{display:inline-block;animation:scroll 14s linear infinite}
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .wrap{max-width:1200px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
-  /* HERO - ISANG MALAKING MADG */
-  .hero{padding:96px 0 0}
-  .hero .kicker{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;letter-spacing:2px;border:2px solid var(--text);padding:10px 12px}
-  .hero .kicker b{background:var(--accent2);color:#fff;padding:4px 8px}
-  .hero h1{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(110px,22vw,230px);line-height:.78;letter-spacing:-4px;text-transform:uppercase;margin:14px 0 0;position:relative;z-index:2}
-  .hero h1 em{font-style:normal;color:var(--accent);display:block;font-size:clamp(38px,7vw,76px);letter-spacing:0;line-height:.9;margin-top:6px}
-  .hero h1 i{font-style:normal;-webkit-text-stroke:2px var(--text);color:transparent}
-  .hero-row{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:3px solid var(--text);margin-top:18px;background:var(--card)}
+  .shy{padding:110px 0 30px;text-align:center}
+  .shy .small{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+  .shy h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.2;margin:16px auto 0;max-width:720px;letter-spacing:0;text-transform:none}
+  .shy h1 b{font-family:Impact,sans-serif;letter-spacing:0}
+  .shy p{font-size:13px;color:var(--muted);line-height:1.8;max-width:520px;margin:14px auto 0}
+  .shy .hint{margin-top:18px;display:inline-block;border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px}
+  .shy .hint i{font-style:normal;color:var(--accent)}
+  .reveal{border:3px solid var(--text);background:var(--card);margin-top:10px}
+  .reveal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:3px solid var(--text);font-size:11px;font-weight:900;letter-spacing:2px}
+  .reveal-top b{background:var(--red);color:#fff;padding:5px 9px}
+  .reveal h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(100px,20vw,210px);line-height:.78;letter-spacing:-3px;text-transform:uppercase;text-align:center;padding:18px 0 6px}
+  .reveal h2 em{font-style:normal;color:var(--accent);display:block;font-size:clamp(34px,6vw,68px);letter-spacing:0;line-height:.9;margin-top:4px}
+  .reveal h2 i{font-style:normal;-webkit-text-stroke:2px var(--text);color:transparent}
+  .reveal p{font-size:13px;color:var(--muted);line-height:1.7;text-align:center;max-width:640px;margin:0 auto;padding:0 16px 18px}
+  .reveal p b{color:var(--text)}
+  .hero-row{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-top:3px solid var(--text);background:var(--card)}
   .hero-left{padding:24px;border-right:3px solid var(--text)}
-  .hero-left h2{font-family:Impact,sans-serif;font-size:34px;line-height:.95;text-transform:uppercase}
-  .hero-left h2 span{color:var(--accent)}
-  .hero-left p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:12px}
+  .hero-left h3{font-family:Impact,sans-serif;font-size:32px;line-height:.95;text-transform:uppercase}
+  .hero-left h3 span{color:var(--accent)}
+  .hero-left p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:12px;text-align:left}
   .hero-left p b{color:var(--text)}
   .hero-left .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   .hero-left .btns a{padding:14px 20px;border:3px solid var(--text);font-weight:900;font-size:12px;letter-spacing:1px;background:var(--text);color:var(--bg)}
@@ -55,15 +60,13 @@
   .tape{position:absolute;top:14px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--accent);color:#0A0908;font-weight:900;font-size:11px;letter-spacing:2px;padding:8px 14px;z-index:3}
   .sticker{position:absolute;bottom:14px;left:14px;right:14px;background:var(--text);color:var(--bg);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:rotate(-1deg)}
   .sticker b{font-family:Impact,sans-serif;font-size:18px;line-height:1}.sticker b span{font-family:Arial,sans-serif;font-size:11px;display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:2px}
-  .sticker span.pill{background:var(--accent2);color:#fff;font-weight:900;font-size:10px;padding:8px 10px;white-space:nowrap}
-  /* MANIFESTO - MALALAKING SALITA */
+  .sticker span.pill{background:var(--red);color:#fff;font-weight:900;font-size:10px;padding:8px 10px;white-space:nowrap}
   .manifesto{margin-top:32px;border:3px solid var(--text);padding:24px;background:var(--accent);color:#0A0908}
   .manifesto .label{font-size:11px;font-weight:900;letter-spacing:3px}
   .manifesto h3{font-family:Impact,sans-serif;font-size:clamp(32px,6vw,58px);line-height:.95;text-transform:uppercase;margin-top:8px}
   .manifesto p{font-size:13px;font-weight:700;line-height:1.6;margin-top:10px;max-width:700px}
-  /* GRID - HINDI NA ROUNDED CARDS */
   .section{margin-top:32px}
-  .section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid var(--text);padding-bottom:10px;margin-bottom:0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid var(--text);padding-bottom:10px}
   .section-head h2{font-family:Impact,sans-serif;font-size:32px;line-height:1}.section-head span{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--muted)}
   .grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-left:3px solid var(--text);border-bottom:3px solid var(--text)}
   .grid a{border-right:3px solid var(--text);border-top:3px solid var(--text);padding:20px;display:block;background:var(--card)}
@@ -73,7 +76,6 @@
   .grid a h3{font-family:Impact,sans-serif;font-size:24px;line-height:1;margin:10px 0 8px}
   .grid a p{font-size:12px;color:var(--muted);line-height:1.6}
   .grid a .go{font-size:11px;font-weight:900;margin-top:12px;display:block}
-  /* BITAW + GUESTBOOK */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--text);margin-top:32px;background:var(--card)}
   .two>div{padding:22px}.two>div:first-child{border-right:3px solid var(--text)}
   .two .kicker{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--accent)}
@@ -84,81 +86,88 @@
   .two input,.two textarea{width:100%;padding:11px 13px;border:2px solid var(--text);background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;margin-bottom:8px;outline:none}
   .guest-item{border:2px solid var(--text);padding:10px;margin-top:8px;background:var(--bg)}
   .guest-item b{font-size:12px}.guest-item p{font-size:12px;margin-top:2px}
-  /* FOOTER */
   footer{margin-top:32px;border-top:3px solid var(--text);padding:20px 0 28px;text-align:center;font-size:11px;color:var(--muted)}
   footer a{color:var(--text);font-weight:900;margin:0 8px}
   footer .big{font-family:Impact,sans-serif;font-size:44px;color:var(--text);letter-spacing:1px;margin-bottom:6px}
   @media(max-width:900px){
     .top nav{display:none}.menu-btn{display:flex!important}
     .top .brand{font-size:18px}.top .actions a{display:none}
-    .hero{padding:78px 0 0}.hero h1{font-size:clamp(88px,20vw,140px)}
+    .shy{padding:86px 0 24px}
+    .reveal h2{font-size:clamp(88px,20vw,140px)}
     .hero-row{grid-template-columns:1fr !important}.hero-left{border-right:none !important;border-bottom:3px solid var(--text) !important}.hero-right{min-height:320px !important}
     .grid{grid-template-columns:1fr 1fr !important}.two{grid-template-columns:1fr !important}.two>div:first-child{border-right:none !important;border-bottom:3px solid var(--text) !important}
     .hero-left .btns a{flex:1;text-align:center}
   }
-  @media(max-width:520px){.grid{grid-template-columns:1fr !important}.hero h1{font-size:82px !important}.manifesto h3{font-size:32px !important}.sticker{flex-direction:column;align-items:flex-start}.top .brand small{display:none}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr !important}.reveal h2{font-size:82px !important}.manifesto h3{font-size:32px !important}.sticker{flex-direction:column;align-items:flex-start}.top .brand small{display:none}}
 </style>
 </head>
 <body>
-<div class="noise"></div>
 <div class="top">
   <div class="brand">MADG'S <small>TONET</small></div>
   <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
   <div class="actions"><button onclick="toggleMode()" id="modeBtn" title="Light / Dark">☀</button><a href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()" style="background:var(--text);color:var(--bg)">☰</button></div>
 </div>
 <div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
-<div class="marquee"><span>MAANGAS • MAY BITAW • MABAIT • AY GANITO PALA SI TONET • MAANGAS • MAY BITAW • MABAIT • AY GANITO PALA SI TONET •&nbsp;</span><span>MAANGAS • MAY BITAW • MABAIT • AY GANITO PALA SI TONET • MAANGAS • MAY BITAW • MABAIT • AY GANITO PALA SI TONET •&nbsp;</span></div>
+<div class="marquee"><span>SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS • SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS •&nbsp;</span><span>SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS • SHY AT FIRST • STRONG WHEN IT COUNTS • BOLD • FEARLESS •&nbsp;</span></div>
 
 <div class="wrap">
-  <div class="hero">
-    <div class="kicker"><span>STEM 12 • J. LIMPENGCO • 17 YRS OLD • PHILIPPINES</span><b>EST. 2008</b></div>
-    <h1>MADG<i>'S</i><em>WEBSITE — TONET</em></h1>
+  <div class="shy">
+    <div class="small">Hi... Welcome To My Little Corner</div>
+    <h1>Hi... um, welcome?<br><b>Sorry, I am a little shy at first.</b></h1>
+    <p>I am not the loudest person in the room. I usually watch first. I listen first. But if you stay a little longer, you will see a different side of me.</p>
+    <div class="hint">Scroll down slowly <i>↓</i> — This is where it changes</div>
+  </div>
+
+  <div class="reveal">
+    <div class="reveal-top"><span>WAIT — KEEP SCROLLING</span><b>NOW YOU SEE ME</b></div>
+    <h2>MADG<i>'S</i><em>WEBSITE — TONET</em></h2>
+    <p>This is the real me. Not just shy. <b>Bold. Strong. Fearless when it matters.</b> I fight for what I want, and I do not back down easily.</p>
     <div class="hero-row">
       <div class="hero-left">
-        <h2>Maria Antonette<br><span>De Guzman</span></h2>
-        <p>Hellooo! Welcome. Ako si <b>Tonet</b> — ambivert, compassionate, pero <b>seryoso pag lumalaban para sa gusto ko.</b> Jack-of-all-trades, master of none — at proud ako dun.</p>
-        <div class="btns"><a href="about.html">KILALANIN SI TONET ↓</a><a class="ghost" href="gallery.html">GALLERY →</a></div>
-        <div class="mini"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM</b><span>12 - LIMPENGCO</span></div><div><b>ENGINEER</b><span>GOAL KO</span></div></div>
+        <h3>Maria Antonette<br><span>De Guzman</span></h3>
+        <p>Hello. I am <b>Tonet</b> — an ambivert. I am compassionate, but I am serious when I fight for what I want. I am a jack-of-all-trades, master of none — and I am proud of that.</p>
+        <div class="btns"><a href="about.html">MEET THE REAL TONET ↓</a><a class="ghost" href="gallery.html">GALLERY →</a></div>
+        <div class="mini"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM</b><span>12 - LIMPENGCO</span></div><div><b>ENGINEER</b><span>MY GOAL</span></div></div>
       </div>
       <div class="hero-right">
-        <span class="tape">⚠ MAANGAS • HANDLE WITH CARE</span>
+        <span class="tape">⚠ BOLD • HANDLE WITH CARE</span>
         <img src="dp.jpg" alt="Tonet">
-        <div class="sticker"><b>TONET<span>Maangas, may bitaw, mabait.</span></b><span class="pill">AY GANITO PALA SI TONET</span></div>
+        <div class="sticker"><b>TONET<span>Bold, strong, kind.</span></b><span class="pill">THIS IS REALLY ME</span></div>
       </div>
     </div>
   </div>
 
   <div class="manifesto">
-    <div class="label">MANIFESTO • BASAHIN MO TO BAGO KA MAG-SCROLL</div>
+    <div class="label">MANIFESTO — READ THIS BEFORE YOU JUDGE ME</div>
     <h3>Solitude,<br>Not Being Lonely.</h3>
-    <p>Jolly at bubbly most of the time, pero gusto ko rin mag-isa minsan. Kasi enjoy ko yung sarili kong company. This is a sneak peek of how I navigate life just being truly myself. So what are you waiting for? Hope in and let's take a look around!</p>
+    <p>I am jolly and bubbly most of the time, but I also love being alone sometimes. I enjoy my own company. This is a glimpse of how I navigate life just being truly myself. Stay and take a look around.</p>
   </div>
 
   <div class="section">
-    <div class="section-head"><h2>Saan Tayo?</h2><span>PILI KA • 6 NA PINTO</span></div>
+    <div class="section-head"><h2>Where To Next?</h2><span>CHOOSE • 6 DOORS</span></div>
     <div class="grid">
-      <a href="about.html"><span class="num">01 / ABOUT</span><h3>Kilalanin Si Tonet</h3><p>Ambivert, jolly, seryoso pag kailangan. Yung totoong Tonet.</p><span class="go">PASOK →</span></a>
-      <a href="mil.html"><span class="num">02 / MIL</span><h3>Broadcast + Photo</h3><p>LimPunto at Photography Challenge. Media na may meaning.</p><span class="go">PASOK →</span></a>
-      <a href="emtech.html"><span class="num">03 / EMTECH</span><h3>Scams To Wix</h3><p>6 na activities. Lahat may bitaw, lahat may lesson.</p><span class="go">PASOK →</span></a>
-      <a href="gallery.html"><span class="num">04 / GALLERY</span><h3>My Gallery</h3><p>Filter mo. Click mo. Iba to, hindi draggable.</p><span class="go">PASOK →</span></a>
-      <a href="community.html"><span class="num">05 / COMMUNITY</span><h3>Ka-Circle Ko</h3><p>Yung mga tao sa paligid ko. Shoutout wall pa.</p><span class="go">PASOK →</span></a>
-      <a href="contact.html"><span class="num">06 / CONTACT</span><h3>Say Hi</h3><p>Message mo ako. Reply ako pag free ako.</p><span class="go">PASOK →</span></a>
+      <a href="about.html"><span class="num">01 / ABOUT</span><h3>Meet Tonet</h3><p>Shy at first. Strong when it counts. This is the real story.</p><span class="go">ENTER →</span></a>
+      <a href="mil.html"><span class="num">02 / MIL</span><h3>Broadcast + Photo</h3><p>LimPunto and Photography Challenge. Media with meaning.</p><span class="go">ENTER →</span></a>
+      <a href="emtech.html"><span class="num">03 / EMTECH</span><h3>Scams To Wix</h3><p>6 activities. Each one taught me something real.</p><span class="go">ENTER →</span></a>
+      <a href="gallery.html"><span class="num">04 / GALLERY</span><h3>My Gallery</h3><p>Filter it. Click it. See the different sides of me.</p><span class="go">ENTER →</span></a>
+      <a href="community.html"><span class="num">05 / COMMUNITY</span><h3>My Circle</h3><p>The people around me. Plus a shoutout wall.</p><span class="go">ENTER →</span></a>
+      <a href="contact.html"><span class="num">06 / CONTACT</span><h3>Say Hi</h3><p>Message me. I reply when I am free.</p><span class="go">ENTER →</span></a>
     </div>
   </div>
 
   <div class="two">
     <div>
-      <span class="kicker">BITAW GENERATOR • WALANG MUSIC</span>
-      <h3>Pindutin Mo, May Banat</h3>
-      <div id="bitawText">MAANGAS, MAY BITAW, MABAIT.</div>
-      <p id="bitawSub">— Tonet's motto. Pindutin mo para sa ibang bitaw.</p>
-      <button onclick="nextBitaw()">ANOTHER BITAW →</button>
+      <span class="kicker">MY WORDS — NO MUSIC</span>
+      <h3>Press It. Feel It.</h3>
+      <div id="bitawText">BOLD, STRONG, KIND.</div>
+      <p id="bitawSub">— My motto. Press for another one.</p>
+      <button onclick="nextBitaw()">ANOTHER ONE →</button>
     </div>
     <div>
-      <span class="kicker">GUESTBOOK • IWAN KA NG MESSAGE</span>
+      <span class="kicker">GUESTBOOK — LEAVE A MESSAGE</span>
       <h3>Leave A Message For Tonet</h3>
       <input id="guestName" placeholder="Your name">
-      <textarea id="guestMsg" rows="2" placeholder="Message mo kay Tonet..."></textarea>
+      <textarea id="guestMsg" rows="2" placeholder="Your message for Tonet..."></textarea>
       <button onclick="addGuest()">POST MESSAGE →</button>
       <div id="guestEmpty" style="margin-top:10px;border:2px dashed var(--text);padding:12px;text-align:center;font-size:12px;color:var(--muted)">No messages yet. Be the first.</div>
       <div id="guestList"></div>
@@ -177,11 +186,11 @@
   try{if(localStorage.getItem('madg_mode')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').textContent='🌙';}}catch(e){}
   function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
   document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.top'))m.classList.remove('open');});
-  var bitaws=[{t:"MAANGAS, MAY BITAW, MABAIT.",s:"— Tonet's motto."},{t:"SOLITUDE, NOT BEING LONELY.",s:"— Enjoy ko yung sarili kong company."},{t:"AY GANITO PALA SI TONET.",s:"— Yan yung gusto kong ma-realize mo."},{t:"JACK-OF-ALL-TRADES, MASTER OF NONE.",s:"— At proud ako dun."},{t:"SERYOSO AKO PAG LUMALABAN PARA SA GUSTO KO.",s:"— Ambivert ako, pero pag laban, laban."},{t:"FUTURE ENGINEER.",s:"— Para makabawi kay Mama at Papa."}];
+  var bitaws=[{t:"BOLD, STRONG, KIND.",s:"— My motto."},{t:"SOLITUDE, NOT BEING LONELY.",s:"— I enjoy my own company."},{t:"THIS IS REALLY ME.",s:"— That is what I want you to realize."},{t:"JACK-OF-ALL-TRADES, MASTER OF NONE.",s:"— And I am proud of that."},{t:"I AM SERIOUS WHEN I FIGHT FOR WHAT I WANT.",s:"— I am shy, but I do not back down."},{t:"FUTURE ENGINEER.",s:"— To repay my parents for their sacrifices."}];
   var bi=0;function nextBitaw(){bi=(bi+1)%bitaws.length;document.getElementById('bitawText').textContent=bitaws[bi].t;document.getElementById('bitawSub').textContent=bitaws[bi].s;}
   function addGuest(){
     var n=document.getElementById('guestName').value.trim(),m=document.getElementById('guestMsg').value.trim();
-    if(!n||!m){alert('Lagyan mo muna ng name at message!');return;}
+    if(!n||!m){alert('Please add your name and message first!');return;}
     document.getElementById('guestEmpty').style.display='none';
     var d=document.createElement('div');d.className='guest-item';d.innerHTML='<b>'+n+'</b><p>'+m+'</p>';
     document.getElementById('guestList').prepend(d);
