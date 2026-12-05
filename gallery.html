@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Same head as index.html -->
+  <style>
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+    .gallery-item{position:relative;border-radius:10px;overflow:hidden;background:#2A2622;cursor:pointer}
+    .gallery-item img{width:100%;height:240px;object-fit:cover;display:block}
+    .lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center}
+    .lightbox.active{display:flex}
+    .lightbox img{max-width:90%;max-height:90%;object-fit:contain;border-radius:10px}
+    .lightbox .close{position:absolute;top:20px;right:20px;color:#fff;font-size:24px;cursor:pointer}
+    .lightbox .prev,.lightbox .next{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:24px;cursor:pointer}
+    .lightbox .prev{left:20px}.lightbox .next{right:20px}
+  </style>
+</head>
+<body>
+  <!-- Same topbar as index.html -->
+  
+  <div class="wrap">
+    <div class="hero" style="padding:120px 0 40px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span class="eyebrow">GALLERY</span>
+      <h1 style="font-size:64px">My Photos</h1>
+      <p style="max-width:520px;margin:0 auto;color:var(--muted)">Click to view larger.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Photos will be generated here -->
+    </div>
+    <div class="lightbox" id="lightbox">
+      <span class="close" onclick="closeLightbox()">×</span>
+      <span class="prev" onclick="prevPhoto()">❮</span>
+      <img id="lightboxImg" src="" alt="">
+      <span class="next" onclick="nextPhoto()">❯</span>
+    </div>
+  </div>
+  <!-- Same footer as index.html -->
+  <!-- Same global player as index.html -->
+  <script>
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    let currentPhotoIndex = 0;
+    const photos = [
+      'pic1.jpg',
+      'pic2.jpg',
+      'pic3.jpg',
+      'pic4.jpg',
+      'pic5.jpg',
+      'pic6.jpg',
+      'pic7.jpg',
+      'pic8.jpg',
+    ];
+    photos.forEach((photo, index) => {
+      const item = document.createElement('div');
+      item.classList.add('gallery-item');
+      item.innerHTML = `<img src="${photo}" alt="" onclick="openLightbox(${index})">`;
+      galleryGrid.appendChild(item);
+    });
+    function openLightbox(index) {
+      lightbox.classList.add('active');
+      lightboxImg.src = photos[index];
+      currentPhotoIndex = index;
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+    }
+    function prevPhoto() {
+      currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+      lightboxImg.src = photos[currentPhotoIndex];
+    }
+    function nextPhoto() {
+      currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+      lightboxImg.src = photos[currentPhotoIndex];
+    }
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') prevPhoto();
+        if (e.key === 'ArrowRight') nextPhoto();
+        if (e.key === 'Escape') closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
