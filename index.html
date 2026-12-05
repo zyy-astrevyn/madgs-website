@@ -5,46 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MADG'S WEBSITE — Tonet</title>
 <style>
-  :root{--bg:#0A0908;--card:#151210;--line:#2A251F;--text:#F5EFE6;--muted:#8E8680;--faint:#5A534B;--accent:#C9A86A;--red:#FF3B30;--border:3px solid #F5EFE6}
-  body.light{--bg:#EDE6DA;--card:#FFFFFF;--line:#0A0908;--text:#0A0908;--muted:#6B655E;--faint:#A8A094;--accent:#8A6D2B;--red:#FF3B30;--border:3px solid #0A0908}
+  :root{--bg:#0A0908;--card:#151210;--card2:#1D1916;--line:#2A251F;--line2:#3A332B;--text:#F5EFE6;--muted:#A99F94;--faint:#6B655E;--accent:#C9A86A;--red:#FF3B30;--soft:#E8DCC8}
+  body.light{--bg:#EDE6DA;--card:#FFFFFF;--card2:#F7F1E6;--line:#0A0908;--line2:#C9BFAE;--text:#0A0908;--muted:#5A534B;--faint:#A8A094;--accent:#8A6D2B;--red:#FF3B30;--soft:#0A0908}
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;transition:.2s}
   a{text-decoration:none;color:inherit}
-  .top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:stretch;justify-content:space-between;height:52px}
-  .top .brand{padding:0 14px;display:flex;align-items:center;gap:8px;font-family:Impact,'Arial Black',sans-serif;font-size:16px;letter-spacing:1px;white-space:nowrap;font-weight:400}
+  .top{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:stretch;justify-content:space-between;height:54px}
+  .top .brand{padding:0 14px;display:flex;align-items:center;gap:8px;font-family:Impact,'Arial Black',sans-serif;font-size:17px;letter-spacing:1px;white-space:nowrap}
   .top .brand small{font-family:Arial,sans-serif;font-size:8px;font-weight:900;letter-spacing:2px;border:1px solid var(--line);padding:4px 6px;color:var(--muted)}
   .top nav{display:flex;align-items:stretch;flex:1;justify-content:center}
   .top nav a{padding:0 14px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);white-space:nowrap}
   .top nav a.active{color:var(--text);border-bottom:2px solid var(--text)}
   .top .actions{display:flex;align-items:stretch}
-  .top .actions button,.top .actions a{width:52px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);background:transparent;color:var(--text);font-size:16px;cursor:pointer;font-weight:900}
+  .top .actions button,.top .actions a{width:54px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);background:transparent;color:var(--text);font-size:16px;cursor:pointer;font-weight:900}
   .top .actions a{font-size:10px;letter-spacing:1px;background:var(--text);color:var(--bg);width:auto;padding:0 14px}
   .menu-btn{display:none!important}
-  .mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--line)}
+  .mobile-menu{display:none;position:fixed;top:54px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--line)}
   .mobile-menu.open{display:block}.mobile-menu a{display:block;padding:16px;border-bottom:1px solid var(--line);font-weight:900;font-size:14px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-  .quiet{padding:120px 0 60px;max-width:760px;margin:0 auto}
-  .quiet .eyebrow{font-size:10px;letter-spacing:3px;color:var(--faint);font-weight:700}
-  .quiet h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.25;color:var(--text);margin-top:18px}
-  .quiet h1 span{color:var(--muted)}
-  .quiet p{font-size:13px;color:var(--muted);line-height:1.9;max-width:480px;margin-top:16px}
-  .quiet .line{width:36px;height:1px;background:var(--faint);margin-top:22px}
-  .quiet .meta{display:flex;gap:18px;margin-top:14px;font-size:10px;letter-spacing:1.5px;color:var(--faint);font-weight:700}
-  .middle{border-top:1px solid var(--line);padding:42px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
-  .middle .photo{position:relative}
-  .middle .photo img{width:100%;height:420px;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.05);border:1px solid var(--line)}
-  .middle .photo .caption{margin-top:10px;font-size:10px;letter-spacing:1.5px;color:var(--faint);display:flex;justify-content:space-between}
-  .middle h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(42px,6vw,72px);line-height:.9;text-transform:uppercase;letter-spacing:-1px}
-  .middle h2 em{font-style:normal;color:var(--accent)}
-  .middle p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:14px;max-width:480px}
-  .middle p b{color:var(--text)}
-  .middle .links{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-  .middle .links a{padding:12px 18px;border:1px solid var(--text);font-size:11px;font-weight:900;letter-spacing:1px}
-  .middle .links a.solid{background:var(--text);color:var(--bg)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  .hero{padding-top:92px;display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+  .hero-left .welcome{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:8px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--muted);background:var(--card)}
+  .hero-left .welcome i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+  .hero-left h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.5vw,52px);line-height:1.15;margin-top:18px}
+  .hero-left h1 b{font-family:Impact,'Arial Black',sans-serif;letter-spacing:0}
+  .hero-left .intro{font-size:14px;line-height:1.85;color:var(--muted);margin-top:14px;max-width:560px}
+  .hero-left .intro b{color:var(--text)}
+  .hero-left .intro em{font-family:Georgia,serif;font-style:italic;color:var(--accent)}
+  .hero-left .cta-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+  .hero-left .cta-row a{padding:13px 20px;border:1px solid var(--text);font-size:11px;font-weight:900;letter-spacing:1px}
+  .hero-left .cta-row a.solid{background:var(--text);color:var(--bg)}
+  .hero-left .cta-row span{font-size:11px;color:var(--faint);letter-spacing:.5px}
+  .hero-left .tiny{margin-top:18px;display:flex;gap:0;border-top:1px solid var(--line);padding-top:14px}
+  .hero-left .tiny div{flex:1;text-align:left;padding-right:12px;border-right:1px solid var(--line)}
+  .hero-left .tiny div:last-child{border-right:none;padding-left:12px}
+  .hero-left .tiny b{font-family:Impact,sans-serif;font-size:19px;display:block}.hero-left .tiny span{font-size:9px;font-weight:900;letter-spacing:1.5px;color:var(--faint)}
+  .hero-right{position:relative}
+  .hero-right .frame{border:1px solid var(--line2);padding:10px;background:var(--card);transform:rotate(1.2deg);transition:.3s}
+  .hero-right .frame:hover{transform:rotate(0)}
+  .hero-right img{width:100%;height:480px;object-fit:cover;display:block;filter:grayscale(15%) contrast(1.05)}
+  .hero-right .peek{position:absolute;top:16px;left:-10px;background:var(--accent);color:#0A0908;font-size:10px;font-weight:900;letter-spacing:1.5px;padding:8px 12px;transform:rotate(-3deg)}
+  .hero-right .under{position:absolute;bottom:16px;left:16px;right:16px;background:var(--text);color:var(--bg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .hero-right .under b{font-family:Impact,sans-serif;font-size:16px;line-height:1}.hero-right .under b span{font-family:Arial,sans-serif;font-size:11px;display:block;font-weight:400;margin-top:2px}
+  .hero-right .under em{font-style:normal;background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:7px 9px;white-space:nowrap}
+  .strip{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+  .strip div{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--muted)}
+  .strip div b{color:var(--text)}
   .loud{margin-top:28px;border:3px solid var(--text);background:var(--card)}
-  .loud-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:3px solid var(--text)}
+  .loud-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:3px solid var(--text);gap:12px}
   .loud-head b{font-family:Impact,sans-serif;font-size:20px;letter-spacing:1px}
-  .loud-head span{font-size:10px;font-weight:900;letter-spacing:2px;background:var(--red);color:#fff;padding:6px 10px}
+  .loud-head span{font-size:10px;font-weight:900;letter-spacing:2px;background:var(--red);color:#fff;padding:6px 10px;white-space:nowrap}
   .loud-body{padding:22px 18px}
   .loud-body h3{font-family:Impact,sans-serif;font-size:clamp(30px,5vw,52px);line-height:.95;text-transform:uppercase}
   .loud-body h3 i{font-style:normal;color:var(--accent)}
@@ -62,9 +72,18 @@
   .arena-result h4{font-family:Impact,sans-serif;font-size:28px;line-height:1;margin-top:8px;text-transform:uppercase}
   .arena-result p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:8px;max-width:720px}
   .arena-result p b{color:var(--text)}
-  .secret{margin-top:28px;border:1px dashed var(--faint);padding:18px;text-align:center}
-  .secret p{font-size:11px;color:var(--faint);letter-spacing:1px}
-  .secret a{font-size:11px;font-weight:900;letter-spacing:1px;border-bottom:1px solid var(--faint);padding-bottom:2px;color:var(--muted)}
+  .hidden-challenge{margin-top:28px;background:var(--card2);border:1px dashed var(--faint);padding:20px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+  .hidden-challenge h3{font-family:Impact,sans-serif;font-size:26px;line-height:1;text-transform:uppercase}
+  .hidden-challenge h3 span{color:var(--accent)}
+  .hidden-challenge p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+  .hidden-challenge .box{background:var(--bg);border:1px solid var(--line);padding:16px}
+  .hidden-challenge .box label{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--muted)}
+  .hidden-challenge .box .q{font-family:Georgia,serif;font-size:16px;line-height:1.5;margin-top:8px}
+  .hidden-challenge .box input{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-size:13px;margin-top:10px;outline:none}
+  .hidden-challenge .box button{width:100%;margin-top:10px;background:var(--text);color:var(--bg);border:none;padding:12px;font-weight:900;font-size:11px;letter-spacing:1px;cursor:pointer}
+  .hidden-challenge .box .hint{font-size:11px;color:var(--faint);margin-top:8px;text-align:center}
+  .hidden-challenge .box .result{font-size:12px;margin-top:10px;text-align:center;font-weight:800;display:none}
+  .hidden-challenge .box .result.show{display:block}
   .pages{margin-top:28px;display:grid;grid-template-columns:1fr 1fr 1fr;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
   .pages a{border-right:1px solid var(--line);border-top:1px solid var(--line);padding:18px;display:block;background:var(--card)}
   .pages a:hover{background:var(--text);color:var(--bg)}
@@ -73,27 +92,66 @@
   .pages a h3{font-size:17px;margin:8px 0 6px;font-weight:900}
   .pages a p{font-size:12px;color:var(--muted);line-height:1.6}
   .pages a .go{font-size:10px;font-weight:900;margin-top:10px;display:block;letter-spacing:1px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:28px;background:var(--card)}
-  .two>div{padding:20px}.two>div:first-child{border-right:1px solid var(--line)}
-  .two .kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--muted)}
-  .two h3{font-size:20px;margin:8px 0 6px}
-  .two p{font-size:12px;color:var(--muted);line-height:1.6}
-  .two button{width:100%;margin-top:12px;background:var(--text);color:var(--bg);border:none;padding:12px;font-weight:900;font-size:11px;letter-spacing:1px;cursor:pointer}
-  .two input,.two textarea{width:100%;padding:11px 13px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;margin-bottom:8px;outline:none}
-  .guest-item{border:1px solid var(--line);padding:10px;margin-top:8px;background:var(--bg)}
-  .guest-item b{font-size:12px}.guest-item p{font-size:12px;margin-top:2px}
+  .love{margin-top:28px;border:1px solid var(--line);background:var(--card);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .love h3{font-family:Impact,sans-serif;font-size:24px;line-height:1;text-transform:uppercase}
+  .love p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+  .love .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .love .tags span{border:1px solid var(--line2);padding:7px 10px;font-size:11px;font-weight:800;border-radius:999px}
   footer{margin-top:32px;border-top:1px solid var(--line);padding:20px 0 28px;text-align:center;font-size:11px;color:var(--muted)}
   footer a{color:var(--text);font-weight:900;margin:0 8px}
-  footer .big{font-family:Impact,sans-serif;font-size:32px;color:var(--text);letter-spacing:1px;margin-bottom:6px;font-weight:400}
-  @media(max-width:900px){
-    .top nav{display:none}.menu-btn{display:flex!important}
-    .top .actions a{display:none}
-    .quiet{padding:96px 0 40px}
-    .middle{grid-template-columns:1fr !important;gap:20px}.middle .photo img{height:320px}
-    .arena{grid-template-columns:1fr !important}.arena button{border-right:none !important}
-    .pages{grid-template-columns:1fr 1fr !important}.two{grid-template-columns:1fr !important}.two>div:first-child{border-right:none !important;border-bottom:1px solid var(--line) !important}
+  footer .big{font-family:Impact,sans-serif;font-size:32px;color:var(--text);letter-spacing:1px;margin-bottom:6px}
+  @media(min-width:1025px){
+    .hero{grid-template-columns:1.08fr .92fr}
+    .pages{grid-template-columns:1fr 1fr 1fr}
+    .top nav a{font-size:10px}
   }
-  @media(max-width:520px){.pages{grid-template-columns:1fr !important}.top .brand small{display:none}}
+  @media(min-width:768px) and (max-width:1024px){
+    .wrap{padding:0 22px}
+    .top{height:58px}.top .brand{font-size:18px}
+    .hero{grid-template-columns:1fr 1fr;gap:22px;padding-top:96px}
+    .hero-left h1{font-size:38px}
+    .hero-right img{height:400px}
+    .hero-left .intro{font-size:13px}
+    .pages{grid-template-columns:1fr 1fr}
+    .pages a:nth-child(3){border-left:1px solid var(--line)}
+    .hidden-challenge{grid-template-columns:1fr 1fr}
+    .love{grid-template-columns:1fr 1fr}
+    .arena button{padding:16px 10px}
+    .strip{justify-content:center}
+  }
+  @media(max-width:767px){
+    .top{height:56px}.top nav{display:none}.menu-btn{display:flex!important}
+    .top .actions a{display:none}
+    .top .brand{font-size:15px}.top .brand small{display:none}
+    .wrap{padding:0 14px}
+    .hero{grid-template-columns:1fr;padding-top:76px;gap:16px}
+    .hero-left{order:2;text-align:center}
+    .hero-left .welcome{margin:0 auto}
+    .hero-left h1{font-size:30px;text-align:center}
+    .hero-left .intro{font-size:13px;text-align:center;margin:14px auto 0}
+    .hero-left .cta-row{justify-content:center}
+    .hero-left .cta-row span{display:none}
+    .hero-left .tiny{justify-content:center;text-align:center}
+    .hero-left .tiny div{text-align:center}
+    .hero-right{order:1}
+    .hero-right img{height:300px}
+    .hero-right .peek{left:8px;top:10px;font-size:9px}
+    .hero-right .under{left:10px;right:10px;bottom:10px;padding:10px}
+    .strip{justify-content:center;gap:8px;text-align:center}
+    .loud-head{flex-direction:column;align-items:flex-start}
+    .arena{grid-template-columns:1fr}
+    .arena button{border-right:none}
+    .hidden-challenge{grid-template-columns:1fr;padding:16px}
+    .pages{grid-template-columns:1fr}
+    .love{grid-template-columns:1fr}
+    footer .big{font-size:26px}
+  }
+  @media(max-width:380px){
+    .hero-left h1{font-size:26px}
+    .hero-right img{height:260px}
+    .loud-body h3{font-size:28px}
+    .arena-result h4{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -105,28 +163,26 @@
 <div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
 
 <div class="wrap">
-  <div class="quiet">
-    <div class="eyebrow">Maria Antonette C. De Guzman — 17 — STEM 12</div>
-    <h1>Hi. Welcome to my website.<br><span>Take your time. Look around.</span></h1>
-    <p>I keep things simple here. No need to rush. If you stay a little longer, you will start to see more.</p>
-    <div class="line"></div>
-    <div class="meta"><span>EST. 2008</span><span>J. LIMPENGCO</span><span>PHILIPPINES</span></div>
-  </div>
-
-  <div class="middle">
-    <div class="photo"><img src="dp.jpg" alt="Tonet"><div class="caption"><span>TONET — 001</span><span>SCROLL FOR MORE</span></div></div>
-    <div>
-      <h2>Maria<br>Antonette<br><em>De Guzman</em></h2>
-      <p>I am <b>Tonet</b>. An ambivert. I am compassionate, and I am serious when I fight for what I want. I am a jack-of-all-trades, master of none — and I am proud of that.</p>
-      <div class="links"><a class="solid" href="about.html">ABOUT →</a><a href="gallery.html">GALLERY →</a></div>
+  <div class="hero">
+    <div class="hero-left">
+      <span class="welcome"><i></i>Come in — the door is open</span>
+      <h1>Hellooo! Welcome to <b>my website!</b></h1>
+      <p class="intro">I’m <b>Maria Antonette C. De Guzman</b> a 17-year-old student from <b>STEM 12 - J. Limpengco</b>. As an ambivert, I have many friends and my jolly, bubbly side definitely wins most of the time! But I also prefer to be alone sometimes since I truly enjoy my own company. For me, it’s <em>solitude, not being lonely.</em> This simple digital portofolio of mine shows a sneak peek of how I navigate life just being truly myself. So what are you waiting for? Hope in and let’s take a look around!</p>
+      <div class="cta-row"><a class="solid" href="about.html">TAKE A LOOK AROUND ↓</a><a href="gallery.html">GALLERY →</a><span>No rush. Stay a while.</span></div>
+      <div class="tiny"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM 12</b><span>J. LIMPENGCO</span></div><div><b>ENGINEER</b><span>MY GOAL</span></div></div>
+    </div>
+    <div class="hero-right">
+      <div class="frame"><img src="dp.jpg" alt="Tonet"><span class="peek">HI, COME IN —</span><div class="under"><b>TONET<span>Maria Antonette De Guzman</span></b><em>THIS IS ME</em></div></div>
     </div>
   </div>
+
+  <div class="strip"><div>EST. <b>2008</b></div><div>BASED IN <b>PHILIPPINES</b></div><div>MOOD <b>WARM + BOLD</b></div><div>STATUS <b>OPEN FOR HI</b></div></div>
 
   <div class="loud">
     <div class="loud-head"><b>THE ARENA</b><span>TRY ME</span></div>
     <div class="loud-body">
       <h3>Pick One.<br><i>I Will Show You.</i></h3>
-      <p>This is the part she wanted. No music. No soft intro. Choose a topic and see how she handles it. This is where the quiet part ends.</p>
+      <p>Choose a topic and see how she handles it. This is where the quiet part ends.</p>
       <div class="arena">
         <button onclick="pickArena(0,this)"><b>MATH</b><span>Solving equations. Her favorite.</span></button>
         <button onclick="pickArena(1,this)"><b>SPORTS</b><span>Volleyball. Badminton. Basketball. Chess.</span></button>
@@ -140,9 +196,9 @@
     </div>
   </div>
 
-  <div class="secret">
-    <p>THERE IS MORE BELOW THE SURFACE. SOME PAGES ARE NOT LINKED HERE.</p>
-    <a href="secret.html">FIND THE HIDDEN PAGE →</a>
+  <div class="hidden-challenge">
+    <div><h3>There Is A <span>Hidden Page.</span></h3><p>Not every door is linked on this site. One page is hidden on purpose. Answer this correctly and the door will open. This is her challenge to you.</p></div>
+    <div class="box"><label>HIDDEN PAGE CHALLENGE</label><div class="q">What does Tonet call “solitude, not being lonely” — her favorite way to recharge?</div><input id="secretAnswer" placeholder="Type your answer..."><button onclick="checkSecret()">UNLOCK THE HIDDEN PAGE →</button><div class="hint">Hint: It is in her intro above. One word.</div><div class="result" id="secretResult"></div></div>
   </div>
 
   <div class="pages">
@@ -154,23 +210,9 @@
     <a href="contact.html"><span class="num">CONTACT</span><h3>Say Hi</h3><p>Message me. I reply when I am free.</p><span class="go">OPEN →</span></a>
   </div>
 
-  <div class="two">
-    <div>
-      <span class="kicker">GUESTBOOK</span>
-      <h3>Leave A Message</h3>
-      <p>Leave a message for Tonet. She reads them all.</p>
-      <input id="guestName" placeholder="Your name">
-      <textarea id="guestMsg" rows="2" placeholder="Your message..."></textarea>
-      <button onclick="addGuest()">POST MESSAGE →</button>
-      <div id="guestEmpty" style="margin-top:10px;border:1px dashed var(--line);padding:12px;text-align:center;font-size:12px;color:var(--muted)">No messages yet. Be the first.</div>
-      <div id="guestList"></div>
-    </div>
-    <div>
-      <span class="kicker">WHAT SHE LOVES</span>
-      <h3>Small Things, Big Energy</h3>
-      <p>Solving math. Watching reels. Listening to music on Spotify. Swimming, cooking, dancing, singing. Volleyball, badminton, basketball, chess. A little bit of everything — that is the point.</p>
-      <button onclick="document.getElementById('arenaResult').classList.add('show');document.getElementById('arenaResult').scrollIntoView({behavior:'smooth'})">GO TO THE ARENA ↑</button>
-    </div>
+  <div class="love">
+    <div><h3>What She Loves</h3><p>Small things, big energy. A little bit of everything — that is the point.</p></div>
+    <div><div class="tags"><span>Solving Math</span><span>Reels</span><span>Spotify</span><span>Swimming</span><span>Cooking</span><span>Dancing</span><span>Singing</span><span>Volleyball</span><span>Badminton</span><span>Basketball</span><span>Chess</span></div></div>
   </div>
 </div>
 
@@ -199,6 +241,20 @@
     document.getElementById('arenaText').textContent=arenaData[i].text;
     r.classList.add('show');
   }
+  function checkSecret(){
+    var v=document.getElementById('secretAnswer').value.trim().toLowerCase();
+    var res=document.getElementById('secretResult');
+    res.classList.add('show');
+    if(v==='solitude' || v==='alone' || v==='solitude, not being lonely'){
+      res.textContent='Correct. The door is open —';
+      res.style.color='#C9A86A';
+      var a=document.createElement('a');a.href='secret.html';a.textContent=' GO TO SECRET PAGE →';a.style.color='#C9A86A';a.style.marginLeft='6px';res.appendChild(a);
+    } else {
+      res.textContent='Not quite. Read her intro again — one word.';
+      res.style.color='#FF3B30';
+    }
+  }
+  document.getElementById('secretAnswer').addEventListener('keydown',function(e){if(e.key==='Enter')checkSecret();});
   function addGuest(){
     var n=document.getElementById('guestName').value.trim(),m=document.getElementById('guestMsg').value.trim();
     if(!n||!m){alert('Please add your name and message first!');return;}
