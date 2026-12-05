@@ -5,250 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MADG'S WEBSITE — Maria Antonette C. De Guzman</title>
 <style>
-  :root{--bg:#0A0908;--card:#1A1714;--line:rgba(255,255,255,.12);--text:#F2EDE6;--muted:#A99F94;--brown:#8A7A6A;--cream:#E8E0D5}
-  body.light{--bg:#E8E0D5;--card:#FFFFFF;--line:rgba(0,0,0,.12);--text:#0A0908;--muted:#5A534B;--brown:#6B5D4F;--cream:#0A0908}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;padding-bottom:84px;transition:.3s}
-  a{text-decoration:none;color:inherit}
-  h1,h2,h3{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase}
-  .bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 10%, rgba(138,122,106,.22), transparent 45%),radial-gradient(circle at 90% 90%, rgba(0,0,0,.6), transparent 50%),var(--bg)}
-  .topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(10,9,8,.85);border:1px solid var(--line);backdrop-filter:blur(16px);padding:10px 10px 10px 18px;border-radius:999px;z-index:50}
-  body.light .topbar{background:rgba(255,255,255,.9)}
-  .logo{font-family:Impact,'Arial Black',sans-serif;font-size:19px;letter-spacing:1px;white-space:nowrap}.logo span{color:var(--brown)}
-  .topbar nav{display:flex;gap:4px}.topbar nav a{font-size:12px;font-weight:800;padding:9px 13px;border-radius:999px;color:var(--muted)}
-  .topbar nav a.active,.topbar nav a:hover{background:var(--text);color:var(--bg)}
-  .top-actions{display:flex;gap:8px;align-items:center}
-  .mode-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:15px;flex-shrink:0}
-  .top-cta{background:var(--text);color:var(--bg);font-size:12px;font-weight:900;padding:10px 16px;border-radius:999px;white-space:nowrap}
-  .menu-btn{display:none;width:38px;height:38px;border-radius:50%;background:var(--text);color:var(--bg);border:none;align-items:center;justify-content:center;font-size:18px;font-weight:900;cursor:pointer;flex-shrink:0}
-  .mobile-menu{display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));z-index:99;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-  .mobile-menu.open{display:block}.mobile-menu a{display:block;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:800}.mobile-menu a:hover,.mobile-menu a.active{background:var(--text);color:var(--bg)}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:146px 0 28px}
-  .eyebrow{display:inline-block;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-  .hero h1{font-size:88px;line-height:.82;letter-spacing:-1px;margin:18px 0 16px}.hero h1 span{color:var(--brown);display:block;font-size:34px;letter-spacing:3px;margin-top:6px}
-  .hero p{color:var(--muted);font-size:15px;max-width:520px;line-height:1.7}.hero p b{color:var(--text)}
-  .hero-btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-  .btn-solid{background:var(--text);color:var(--bg);padding:14px 24px;border-radius:999px;font-size:13px;font-weight:900;border:none;cursor:pointer}
-  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:14px 24px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer}
-  .hero-img-wrap{position:relative}
-  .hero-img{width:100%;height:560px;object-fit:cover;border-radius:20px;background:#2A2622;display:block;border:1px solid var(--line);filter:grayscale(20%) contrast(1.05)}
-  .hero-tag{position:absolute;top:14px;left:14px;background:#0A0908;color:#fff;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1px}
-  .hero-card{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(10,9,8,.92);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .hero-card b{font-family:Impact,sans-serif;font-size:18px;letter-spacing:.5px;line-height:1.1}.hero-card b span{font-family:'Segoe UI',sans-serif;font-size:11px;color:#A99F94;letter-spacing:0;display:block;margin-top:2px;font-weight:400;text-transform:none}
-  .hero-card .pill{background:var(--cream);color:#0A0908;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
-  .strip{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:10px 0 28px}
-  .strip div{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;background:var(--card)}
-  .strip b{font-family:Impact,sans-serif;font-size:26px;display:block}.strip span{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--muted)}
-  .section{padding:28px 0}
-  .section-head{margin-bottom:16px;max-width:720px}
-  .section-head span{font-size:11px;font-weight:900;letter-spacing:2.5px;color:var(--brown);text-transform:uppercase}
-  .section-head h2{font-size:32px;line-height:1;margin-top:8px}
-  .section-head p{color:var(--muted);font-size:13px;margin-top:6px}
-  .intro{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
-  .intro blockquote{font-family:Impact,sans-serif;font-size:28px;line-height:1.15;text-transform:uppercase}
-  .intro blockquote em{color:var(--brown);font-style:normal}
-  .intro .side{border-left:1px solid var(--line);padding-left:20px}.intro .side p{font-size:13px;color:var(--muted);line-height:1.7}.intro .side b{color:var(--text)}
-  .link{font-size:11px;font-weight:900;border-bottom:2px solid var(--brown);padding-bottom:2px;display:inline-block;margin-top:10px}
-  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:block}
-  .card:hover{border-color:var(--brown)}
-  .card .tag{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--brown)}
-  .card h3{font-size:20px;margin:10px 0 6px;line-height:1.1}
-  .card p{font-size:12px;color:var(--muted);line-height:1.6}
-  .card .go{font-size:11px;font-weight:900;margin-top:12px;display:block}
-  .music{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:16px;align-items:flex-start}
-  .music img{width:88px;height:88px;object-fit:cover;border-radius:12px;background:#2A2622;flex-shrink:0;filter:grayscale(30%)}
-  .music-main{flex:1;min-width:0}
-  .now{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--brown)}
-  .music-main h3{font-size:17px;line-height:1.3;margin-top:4px;text-transform:none;font-family:'Segoe UI',sans-serif;font-weight:800}
-  .music-main .artist{color:var(--muted);font-size:12px;margin:2px 0 8px}
-  .progress{height:4px;background:rgba(128,128,128,.25);border-radius:999px;overflow:hidden;cursor:pointer}
-  .progress i{display:block;height:100%;width:0%;background:var(--brown)}
-  .progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px}
-  .player-btns{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
-  .player-btns button{border:1px solid var(--line);background:transparent;color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px}
-  .player-btns button.main{background:var(--text);color:var(--bg);width:44px;height:44px;font-size:16px;border:none}
-  .playlist{margin-top:14px;display:flex;flex-direction:column;gap:6px}
-  .playlist button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;cursor:pointer;font-family:inherit;text-align:left;width:100%}
-  .playlist button.active{background:rgba(138,122,106,.18);border-color:var(--brown)}
-  .playlist button .t{font-size:12px;font-weight:800;line-height:1.3}.playlist button .t span{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:1px}
-  .playlist button .num{font-size:11px;font-weight:900;color:var(--brown);flex-shrink:0}
-  .guestbook{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
-  .guestbook h2{font-size:24px;line-height:1.1}.guestbook h2 span{color:var(--brown)}
-  .guestbook p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:6px}
-  .guestbook input,.guestbook textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;margin-bottom:8px;outline:none}
-  .guestbook button{width:100%;background:var(--text);color:var(--bg);border:none;padding:11px;border-radius:10px;font-weight:900;cursor:pointer;font-size:13px}
-  .guest-empty{margin-top:10px;padding:14px;border:1px dashed var(--line);border-radius:10px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
-  footer{text-align:center;padding:28px 20px 36px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:8px}
-  footer a{color:var(--text);font-weight:800;margin:0 8px}
-  @media(max-width:980px){.hero{padding:130px 0 24px}.hero h1{font-size:64px}.grid3{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
-  @media(max-width:820px){
-    .topbar nav{display:none}.menu-btn{display:flex}
-    .hero{display:flex !important;flex-direction:column !important;gap:20px !important;padding:96px 0 20px !important;text-align:center !important}
-    .hero-img-wrap{order:-1 !important;width:100%}.hero-img{height:360px !important}
-    .hero h1{font-size:52px !important}.hero h1 span{font-size:22px !important}
-    .hero p{margin:0 auto !important}
-    .hero-btns{justify-content:center !important;flex-direction:column !important}.hero-btns button{width:100% !important}
-    .intro{grid-template-columns:1fr !important;padding:20px !important;text-align:center !important}.intro .side{border-left:none !important;padding-left:0 !important;border-top:1px solid var(--line) !important;padding-top:14px !important}
-    .grid3{grid-template-columns:1fr !important}.strip{grid-template-columns:1fr 1fr !important}
-    .music{flex-direction:column !important;align-items:stretch !important;text-align:center !important}.music img{width:100% !important;height:180px !important}.player-btns{justify-content:center !important}
-    .guestbook{grid-template-columns:1fr !important}
-  }
-  @media(max-width:420px){.hero h1{font-size:42px !important}.hero-img{height:280px !important}.logo{font-size:15px !important}.top-cta{display:none !important}.strip{grid-template-columns:1fr 1fr !important}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0A0908;color:#F2EDE6;line-height:1.6;padding-bottom:90px}
+body.light{background:#E8E0D5;color:#0A0908}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-weight:400}
+.topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(10,9,8,.9);border:1px solid rgba(255,255,255,.15);padding:10px 10px 10px 18px;border-radius:999px;z-index:50}
+body.light .topbar{background:#fff;border-color:rgba(0,0,0,.12)}
+.logo{font-family:Impact,sans-serif;font-size:19px;letter-spacing:1px;white-space:nowrap}.logo span{color:#8A7A6A}
+.topbar nav{display:flex;gap:4px}.topbar nav a{font-size:12px;font-weight:800;padding:9px 13px;border-radius:999px;color:#A99F94}.topbar nav a.active,.topbar nav a:hover{background:#F2EDE6;color:#0A0908}
+.mode-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+.top-cta{background:#F2EDE6;color:#0A0908;font-size:12px;font-weight:900;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.menu-btn{display:none;width:38px;height:38px;border-radius:50%;background:#F2EDE6;color:#0A0908;border:none;font-size:18px;cursor:pointer}
+.mobile-menu{display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));z-index:99;background:#1A1714;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px}
+.mobile-menu.open{display:block}.mobile-menu a{display:block;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:800}.mobile-menu a:hover{background:#F2EDE6;color:#0A0908}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:146px 0 28px}
+.eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:2px;color:#A99F94}
+.hero h1{font-size:88px;line-height:.82;margin:18px 0 16px}.hero h1 span{color:#8A7A6A;display:block;font-size:34px;letter-spacing:3px;margin-top:6px}
+.hero p{color:#A99F94;font-size:15px;max-width:520px}.hero p b{color:#F2EDE6}
+.hero-btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.btn-solid{background:#F2EDE6;color:#0A0908;padding:14px 24px;border-radius:999px;font-size:13px;font-weight:900;border:none;cursor:pointer}.btn-ghost{background:transparent;color:#F2EDE6;border:1px solid rgba(255,255,255,.2);padding:14px 24px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer}
+.hero-img-wrap{position:relative}.hero-img{width:100%;height:560px;object-fit:cover;border-radius:20px;background:#2A2622;display:block;border:1px solid rgba(255,255,255,.15);filter:grayscale(20%)}
+.hero-tag{position:absolute;top:14px;left:14px;background:#0A0908;color:#fff;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900}.hero-card{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(10,9,8,.92);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.hero-card b{font-family:Impact,sans-serif;font-size:18px;line-height:1.1}.hero-card b span{font-family:'Segoe UI',sans-serif;font-size:11px;color:#A99F94;display:block;margin-top:2px;font-weight:400;text-transform:none}.hero-card .pill{background:#E8E0D5;color:#0A0908;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 0 28px}.strip div{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;text-align:center;background:#1A1714}.strip b{font-family:Impact,sans-serif;font-size:26px;display:block}.strip span{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#A99F94}
+.section{padding:28px 0}.section-head span{font-size:11px;font-weight:900;letter-spacing:2.5px;color:#8A7A6A}.section-head h2{font-size:32px;line-height:1;margin-top:8px}.section-head p{color:#A99F94;font-size:13px;margin-top:6px}
+.intro{background:#1A1714;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px}.intro blockquote{font-family:Impact,sans-serif;font-size:28px;line-height:1.15;text-transform:uppercase}.intro blockquote em{color:#8A7A6A;font-style:normal}.intro .side{border-left:1px solid rgba(255,255,255,.12);padding-left:20px}.intro .side p{font-size:13px;color:#A99F94;line-height:1.7}.intro .side b{color:#F2EDE6}.link{font-size:11px;font-weight:900;border-bottom:2px solid #8A7A6A;padding-bottom:2px;display:inline-block;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#1A1714;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;display:block}.card:hover{border-color:#8A7A6A}.card .tag{font-size:10px;font-weight:900;letter-spacing:2px;color:#8A7A6A}.card h3{font-size:20px;margin:10px 0 6px;line-height:1.1}.card p{font-size:12px;color:#A99F94}.card .go{font-size:11px;font-weight:900;margin-top:12px;display:block}
+.music{background:#1A1714;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;display:flex;gap:16px}.music img{width:88px;height:88px;object-fit:cover;border-radius:12px;background:#2A2622;flex-shrink:0}.music-main{flex:1;min-width:0}.now{font-size:10px;font-weight:900;letter-spacing:2px;color:#8A7A6A}.music-main h3{font-size:17px;margin-top:4px}.music-main .artist{color:#A99F94;font-size:12px;margin:2px 0 8px}.progress{height:4px;background:rgba(128,128,128,.25);border-radius:999px;overflow:hidden;cursor:pointer}.progress i{display:block;height:100%;width:0%;background:#8A7A6A}.progress-label{display:flex;justify-content:space-between;font-size:10px;color:#A99F94;margin-top:4px}.player-btns{display:flex;gap:6px;align-items:center;margin-top:10px}.player-btns button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#F2EDE6;width:36px;height:36px;border-radius:50%;cursor:pointer}.player-btns button.main{background:#F2EDE6;color:#0A0908;width:44px;height:44px;font-size:16px;border:none}.playlist{margin-top:14px;display:flex;flex-direction:column;gap:6px}.playlist button{display:flex;justify-content:space-between;background:transparent;border:1px solid rgba(255,255,255,.12);color:#F2EDE6;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;width:100%}.playlist button.active{background:rgba(138,122,106,.18);border-color:#8A7A6A}.playlist button .t{font-size:12px;font-weight:800}.playlist button .t span{display:block;font-size:11px;font-weight:400;color:#A99F94}
+.guestbook{background:#1A1714;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}.guestbook h2{font-size:24px;line-height:1.1}.guestbook h2 span{color:#8A7A6A}.guestbook p{color:#A99F94;font-size:12px;margin-top:6px}.guestbook input,.guestbook textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0A0908;color:#fff;font-family:inherit;font-size:13px;margin-bottom:8px;outline:none}.guestbook button{width:100%;background:#F2EDE6;color:#0A0908;border:none;padding:11px;border-radius:10px;font-weight:900;cursor:pointer}
+footer{text-align:center;padding:28px 20px 36px;color:#A99F94;font-size:11px;border-top:1px solid rgba(255,255,255,.12)}footer a{color:#F2EDE6;font-weight:800;margin:0 8px}
+@media(max-width:820px){.topbar nav{display:none}.menu-btn{display:flex}.hero{display:flex;flex-direction:column;gap:20px;padding:96px 0 20px;text-align:center}.hero-img-wrap{order:-1;width:100%}.hero-img{height:360px}.hero h1{font-size:52px}.hero h1 span{font-size:22px}.hero-btns{justify-content:center;flex-direction:column}.hero-btns button{width:100%}.intro{grid-template-columns:1fr;text-align:center}.intro .side{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}.grid3{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.music{flex-direction:column;text-align:center}.music img{width:100%;height:180px}.player-btns{justify-content:center}.guestbook{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<div class="topbar">
-  <div class="logo">MADG<span>'S WEBSITE</span></div>
-  <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
-  <div class="top-actions">
-    <button class="mode-btn" onclick="toggleMode()" id="modeBtn">☀</button>
-    <a class="top-cta" href="contact.html">SAY HI →</a>
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  </div>
-</div>
+<div class="topbar"><div class="logo">MADG<span>'S WEBSITE</span></div><nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav><div style="display:flex;gap:8px;align-items:center"><button class="mode-btn" onclick="toggleMode()" id="modeBtn">☀</button><a class="top-cta" href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()">☰</button></div></div>
 <div class="mobile-menu" id="mobileMenu"><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
-
 <div class="wrap">
-  <div class="hero">
-    <div>
-      <span class="eyebrow">STEM 12 • J. Limpengco • 17 Years Old</span>
-      <h1>Maria Antonette<span>De Guzman</span></h1>
-      <p>Hellooo! Welcome to my website! I'm <b>Tonet</b> — ambivert, compassionate, pero seryoso pag lumalaban para sa gusto ko. Jack-of-all-trades, master of none — at proud ako dun.</p>
-      <div class="hero-btns">
-        <button class="btn-solid" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Kilalanin Si Tonet ↓</button>
-        <button class="btn-ghost" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">Play My Vibe</button>
-      </div>
-    </div>
-    <div class="hero-img-wrap">
-      <img class="hero-img" src="dp.jpg" alt="Maria Antonette De Guzman">
-      <span class="hero-tag">MADG • EST. 2008</span>
-      <div class="hero-card"><b>Tonet <span>Maangas, may bitaw, mabait.</span></b><span class="pill">AY GANITO PALA SI TONET</span></div>
-    </div>
-  </div>
-
-  <div class="strip"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM 12</b><span>J. LIMPENGCO</span></div><div><b>ENGINEER</b><span>GOAL</span></div><div><b>100%</b><span>TONET</span></div></div>
-
-  <div class="section" id="about">
-    <div class="intro">
-      <div><div class="section-head" style="margin:0"><span>About Tonet</span></div><blockquote>“Solitude, <em>not being lonely.”</em></blockquote><p style="color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7">Jolly at bubbly most of the time, pero gusto ko rin mag-isa minsan. Kasi enjoy ko yung sarili kong company. This is a sneak peek of how I navigate life just being truly myself.</p></div>
-      <div class="side"><p><b>Goal ko:</b> Maging successful engineer para makabawi sa parents ko sa lahat ng sacrifices nila.</p><p style="margin-top:8px"><b>Interests:</b> Solving math equations. Watching reels. Listening to music on Spotify.</p><a class="link" href="about.html">FULL ABOUT ME →</a></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span>Explore</span><h2>Saan Tayo Pupunta?</h2><p>Pili ka. Iba-iba yung kwento per page.</p></div>
-    <div class="grid3">
-      <a class="card" href="about.html"><span class="tag">01 — ABOUT</span><h3>Kilalanin Si Tonet</h3><p>Ambivert, jolly, seryoso pag kailangan.</p><span class="go">PASOK →</span></a>
-      <a class="card" href="mil.html"><span class="tag">02 — MIL</span><h3>Broadcasting + Photo</h3><p>LimPunto at Photography Challenge.</p><span class="go">PASOK →</span></a>
-      <a class="card" href="emtech.html"><span class="tag">03 — EMTECH</span><h3>Scams To Wix</h3><p>6 na activities, lahat may bitaw.</p><span class="go">PASOK →</span></a>
-      <a class="card" href="gallery.html"><span class="tag">04 — GALLERY</span><h3>Draggable Wall</h3><p>Hilain mo yung pics, parang reels.</p><span class="go">PASOK →</span></a>
-      <a class="card" href="community.html"><span class="tag">05 — COMMUNITY</span><h3>Ka-Circle Ko</h3><p>Yung mga tao sa paligid ko.</p><span class="go">PASOK →</span></a>
-      <a class="card" href="contact.html"><span class="tag">06 — CONTACT</span><h3>Say Hi Kay Tonet</h3><p>Message mo ako, reply ako pag free.</p><span class="go">PASOK →</span></a>
-    </div>
-  </div>
-
-  <div class="section" id="music">
-    <div class="section-head"><span>My Playlist</span><h2>Tonet's Vibe</h2></div>
-    <div class="music">
-      <img src="dp.jpg" alt="Tonet">
-      <div class="music-main">
-        <div class="now" id="nowPlayingLabel">NOW PLAYING • 1 / 3</div>
-        <h3 id="songTitle">Song 1 — Palitan mo ng title</h3>
-        <p class="artist" id="songArtist">Artist • Tonet's Pick</p>
-        <div class="progress" onclick="gSeek(event)"><i id="progressBar"></i></div>
-        <div class="progress-label"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
-        <div class="player-btns">
-          <button onclick="gPrev()">⏮</button>
-          <button class="main" id="playBtn" onclick="gToggle()">▶</button>
-          <button onclick="gNext()">⏭</button>
-          <button onclick="gToggleMute()" id="muteBtn">🔊</button>
-          <span class="song-count" id="songCount" style="font-size:11px;color:var(--muted);font-weight:700">1 / 3</span>
-        </div>
-        <div class="playlist">
-          <button onclick="gLoad(0, true)" id="pl-0"><span class="t">Song 1<span>Artist — Palitan mo</span></span><span class="num">01</span></button>
-          <button onclick="gLoad(1, true)" id="pl-1"><span class="t">Song 2<span>Artist — Palitan mo</span></span><span class="num">02</span></button>
-          <button onclick="gLoad(2, true)" id="pl-2"><span class="t">Song 3<span>Artist — Palitan mo</span></span><span class="num">03</span></button>
-        </div>
-        <div class="song-credit" style="margin-top:10px;font-size:11px;line-height:1.6;color:var(--muted)"><b style="color:var(--text)">Credit:</b> Songs by their original artists • <b style="color:var(--text)">Disclaimer:</b> For school portfolio use only.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="guestbook">
-      <div><h2>Leave A Message<br><span>For Tonet</span></h2><p>Guestbook — iwan ka ng message. Maangas man ako, mabait naman ako magbasa.</p></div>
-      <div>
-        <input id="guestName" placeholder="Your name">
-        <textarea id="guestMsg" rows="2" placeholder="Message mo kay Tonet..."></textarea>
-        <button onclick="addGuest()">Post Message →</button>
-        <div class="guest-empty" id="guestEmpty">No messages yet.<br>Be the first to leave one kay Tonet.</div>
-        <div id="guestList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
-      </div>
-    </div>
-  </div>
+<div class="hero"><div><span class="eyebrow">STEM 12 • J. LIMPENGCO • 17 YEARS OLD</span><h1>Maria Antonette<span>De Guzman</span></h1><p>Hellooo! Welcome to my website! I'm <b>Tonet</b> — ambivert, compassionate, pero seryoso pag lumalaban para sa gusto ko. Jack-of-all-trades, master of none — at proud ako dun.</p><div class="hero-btns"><button class="btn-solid" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Kilalanin Si Tonet ↓</button><button class="btn-ghost" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">Play My Vibe</button></div></div><div class="hero-img-wrap"><img class="hero-img" src="dp.jpg" alt="Maria Antonette De Guzman"><span class="hero-tag">MADG • EST. 2008</span><div class="hero-card"><b>Tonet <span>Maangas, may bitaw, mabait.</span></b><span class="pill">AY GANITO PALA SI TONET</span></div></div></div>
+<div class="strip"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM 12</b><span>J. LIMPENGCO</span></div><div><b>ENGINEER</b><span>GOAL</span></div><div><b>100%</b><span>TONET</span></div></div>
+<div class="section" id="about"><div class="intro"><div><div class="section-head" style="margin:0"><span>About Tonet</span></div><blockquote>“Solitude, <em>not being lonely.”</em></blockquote><p style="color:#A99F94;font-size:13px;margin-top:10px">Jolly at bubbly most of the time, pero gusto ko rin mag-isa minsan. Kasi enjoy ko yung sarili kong company. This is a sneak peek of how I navigate life just being truly myself.</p></div><div class="side"><p><b>Goal ko:</b> Maging successful engineer para makabawi sa parents ko sa lahat ng sacrifices nila.</p><p style="margin-top:8px"><b>Interests:</b> Solving math equations. Watching reels. Listening to music on Spotify.</p><a class="link" href="about.html">FULL ABOUT ME →</a></div></div></div>
+<div class="section"><div class="section-head"><span>Explore</span><h2>Saan Tayo Pupunta?</h2><p>Pili ka. Iba-iba yung kwento per page.</p></div><div class="grid3"><a class="card" href="about.html"><span class="tag">01 — ABOUT</span><h3>Kilalanin Si Tonet</h3><p>Ambivert, jolly, seryoso pag kailangan.</p><span class="go">PASOK →</span></a><a class="card" href="mil.html"><span class="tag">02 — MIL</span><h3>Broadcasting + Photo</h3><p>LimPunto at Photography Challenge.</p><span class="go">PASOK →</span></a><a class="card" href="emtech.html"><span class="tag">03 — EMTECH</span><h3>Scams To Wix</h3><p>6 na activities, lahat may bitaw.</p><span class="go">PASOK →</span></a><a class="card" href="gallery.html"><span class="tag">04 — GALLERY</span><h3>Filter + Polaroid</h3><p>Pili ka ng mood, tapos silip.</p><span class="go">PASOK →</span></a><a class="card" href="community.html"><span class="tag">05 — COMMUNITY</span><h3>Ka-Circle Ko</h3><p>Yung mga tao sa paligid ko.</p><span class="go">PASOK →</span></a><a class="card" href="contact.html"><span class="tag">06 — CONTACT</span><h3>Say Hi Kay Tonet</h3><p>Message mo ako, reply ako pag free.</p><span class="go">PASOK →</span></a></div></div>
+<div class="section" id="music"><div class="section-head"><span>My Playlist</span><h2>Tonet's Vibe</h2></div><div class="music"><img src="dp.jpg" alt="Tonet"><div class="music-main"><div class="now" id="nowPlayingLabel">NOW PLAYING • 1 / 3</div><h3 id="songTitle">Song 1 — Palitan mo ng title</h3><p class="artist" id="songArtist">Artist • Tonet's Pick</p><div class="progress" onclick="gSeek(event)"><i id="progressBar"></i></div><div class="progress-label"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div><div class="player-btns"><button onclick="gPrev()">⏮</button><button class="main" id="playBtn" onclick="gToggle()">▶</button><button onclick="gNext()">⏭</button><button onclick="gToggleMute()" id="muteBtn">🔊</button><span id="songCount" style="font-size:11px;color:#A99F94;font-weight:700">1 / 3</span></div><div class="playlist"><button onclick="gLoad(0,true)" id="pl-0"><span class="t">Song 1<span>Artist — Palitan mo</span></span><span>01</span></button><button onclick="gLoad(1,true)" id="pl-1"><span class="t">Song 2<span>Artist — Palitan mo</span></span><span>02</span></button><button onclick="gLoad(2,true)" id="pl-2"><span class="t">Song 3<span>Artist — Palitan mo</span></span><span>03</span></button></div><div style="margin-top:10px;font-size:11px;color:#A99F94"><b style="color:#F2EDE6">Credit:</b> Songs by their original artists • <b style="color:#F2EDE6">Disclaimer:</b> For school portfolio use only.</div></div></div></div>
+<div class="section"><div class="guestbook"><div><h2>Leave A Message<br><span>For Tonet</span></h2><p>Guestbook — iwan ka ng message. Maangas man ako, mabait naman ako magbasa.</p></div><div><input id="guestName" placeholder="Your name"><textarea id="guestMsg" rows="2" placeholder="Message mo kay Tonet..."></textarea><button onclick="addGuest()">Post Message →</button><div id="guestEmpty" style="margin-top:10px;padding:14px;border:1px dashed rgba(255,255,255,.2);border-radius:10px;text-align:center;font-size:12px;color:#A99F94">No messages yet.<br>Be the first to leave one kay Tonet.</div><div id="guestList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div></div></div></div>
 </div>
-
-<footer>© 2026 Maria Antonette C. De Guzman • MADG'S WEBSITE • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a><br><br><a href="secret.html" style="color:var(--muted);font-weight:400;font-size:10px">•</a></footer>
-
-<div id="globalPlayer" style="position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,calc(100% - 24px));z-index:999;background:#1A1714;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
-  <img src="dp.jpg" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0">
-  <div style="flex:1;min-width:0">
-    <div id="gTitle" style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff">Song 1</div>
-    <div id="gArtist" style="font-size:11px;color:#A99F94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Artist</div>
-    <div style="height:3px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-top:4px;cursor:pointer" onclick="gSeek(event)"><i id="gBar" style="display:block;height:100%;width:0%;background:#8A7A6A"></i></div>
-  </div>
-  <button onclick="gPrev()" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;flex-shrink:0">⏮</button>
-  <button id="gPlayBtn" onclick="gToggle()" style="width:42px;height:42px;border-radius:50%;background:#fff;color:#0A0908;border:none;font-size:16px;cursor:pointer;flex-shrink:0">▶</button>
-  <button onclick="gNext()" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;flex-shrink:0">⏭</button>
-  <audio id="gAudio" preload="metadata"><source id="gSource" src="song1.mp3" type="audio/mpeg"></audio>
-</div>
-
+<footer>© 2026 Maria Antonette C. De Guzman • MADG'S WEBSITE • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a><br><br><a href="secret.html" style="color:#A99F94;font-weight:400;font-size:10px">•</a></footer>
+<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,calc(100% - 24px));z-index:999;background:#1A1714;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px"><img src="dp.jpg" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:0"><div id="gTitle" style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff">Song 1</div><div id="gArtist" style="font-size:11px;color:#A99F94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Artist</div><div style="height:3px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-top:4px;cursor:pointer" onclick="gSeek(event)"><i id="gBar" style="display:block;height:100%;width:0%;background:#8A7A6A"></i></div></div><button onclick="gPrev()" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer">⏮</button><button id="gPlayBtn" onclick="gToggle()" style="width:42px;height:42px;border-radius:50%;background:#fff;color:#0A0908;border:none;font-size:16px;cursor:pointer">▶</button><button onclick="gNext()" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer">⏭</button><audio id="gAudio" preload="metadata"><source id="gSource" src="song1.mp3" type="audio/mpeg"></audio></div>
 <script>
-  function toggleMode(){
-    document.body.classList.toggle('light');
-    document.getElementById('modeBtn').textContent = document.body.classList.contains('light') ? '🌙' : '☀';
-    try{localStorage.setItem('madg_mode', document.body.classList.contains('light') ? 'light' : 'dark');}catch(e){}
-  }
-  try{if(localStorage.getItem('madg_mode')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').textContent='🌙';}}catch(e){}
-  var gSongs=[
-    {file:"song1.mp3",title:"Song 1 — Palitan mo ng title",artist:"Artist"},
-    {file:"song2.mp3",title:"Song 2 — Palitan mo ng title",artist:"Artist"},
-    {file:"song3.mp3",title:"Song 3 — Palitan mo ng title",artist:"Artist"}
-  ];
-  var gAudio=document.getElementById('gAudio'),gSource=document.getElementById('gSource'),gPlayBtn=document.getElementById('gPlayBtn'),gTitle=document.getElementById('gTitle'),gArtist=document.getElementById('gArtist'),gBar=document.getElementById('gBar');
-  var playBtn=document.getElementById('playBtn'),progressBar=document.getElementById('progressBar'),currentTimeEl=document.getElementById('currentTime'),totalTimeEl=document.getElementById('totalTime'),songTitle=document.getElementById('songTitle'),songArtist=document.getElementById('songArtist'),nowPlayingLabel=document.getElementById('nowPlayingLabel'),songCount=document.getElementById('songCount'),muteBtn=document.getElementById('muteBtn');
-  var gCurrent=0;
-  function gUpdate(){
-    gTitle.textContent=gSongs[gCurrent].title;gArtist.textContent=gSongs[gCurrent].artist;
-    if(songTitle){songTitle.textContent=gSongs[gCurrent].title;songArtist.textContent=gSongs[gCurrent].artist+" • Tonet's Pick";nowPlayingLabel.textContent='NOW PLAYING • '+(gCurrent+1)+' / '+gSongs.length;songCount.textContent=(gCurrent+1)+' / '+gSongs.length;for(var i=0;i<3;i++){document.getElementById('pl-'+i).classList.toggle('active',i===gCurrent);}}
-  }
-  function gSave(){try{localStorage.setItem('madg_song',gCurrent);localStorage.setItem('madg_time',gAudio.currentTime);localStorage.setItem('madg_playing',gAudio.paused?'0':'1');}catch(e){}}
-  function gLoad(index,autoplay){gCurrent=(index+gSongs.length)%gSongs.length;gSource.src=gSongs[gCurrent].file;gAudio.load();gUpdate();gSave();if(progressBar)progressBar.style.width='0%';if(currentTimeEl)currentTimeEl.textContent='0:00';if(autoplay)gAudio.play();}
-  function gToggle(){if(gAudio.paused)gAudio.play();else gAudio.pause();gSave();}
-  function gNext(){gLoad(gCurrent+1,true);}function gPrev(){gLoad(gCurrent-1,true);}
-  function gSeek(e){var rect=e.currentTarget.getBoundingClientRect();var pct=(e.clientX-rect.left)/rect.width;if(gAudio.duration)gAudio.currentTime=pct*gAudio.duration;}
-  function gToggleMute(){gAudio.muted=!gAudio.muted;if(muteBtn)muteBtn.textContent=gAudio.muted?'🔇':'🔊';}
-  function formatTime(sec){if(!sec||isNaN(sec))return'0:00';var m=Math.floor(sec/60);var s=Math.floor(sec%60);if(s<10)s='0'+s;return m+':'+s;}
-  gAudio.addEventListener('loadedmetadata',function(){if(totalTimeEl)totalTimeEl.textContent=formatTime(gAudio.duration);});
-  gAudio.addEventListener('timeupdate',function(){if(gAudio.duration){var p=(gAudio.currentTime/gAudio.duration*100)+'%';gBar.style.width=p;if(progressBar)progressBar.style.width=p;if(currentTimeEl)currentTimeEl.textContent=formatTime(gAudio.currentTime);}gSave();});
-  gAudio.addEventListener('ended',function(){gNext();});
-  gAudio.addEventListener('play',function(){gPlayBtn.textContent='⏸';if(playBtn)playBtn.textContent='⏸';gSave();});
-  gAudio.addEventListener('pause',function(){gPlayBtn.textContent='▶';if(playBtn)playBtn.textContent='▶';gSave();});
-  try{var s=localStorage.getItem('madg_song'),t=localStorage.getItem('madg_time'),p=localStorage.getItem('madg_playing');if(s!==null){gCurrent=parseInt(s);gSource.src=gSongs[gCurrent].file;gAudio.load();gUpdate();gAudio.addEventListener('loadedmetadata',function(){if(t)gAudio.currentTime=parseFloat(t);if(p==='1')gAudio.play();},{once:true});}else{gUpdate();}}catch(e){gUpdate();}
-  function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
-  document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu'),b=document.querySelector('.menu-btn');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))m.classList.remove('open');});
-  function addGuest(){
-    var name=document.getElementById('guestName').value.trim(),msg=document.getElementById('guestMsg').value.trim();
-    if(!name||!msg){alert('Lagyan mo muna ng name at message!');return;}
-    document.getElementById('guestEmpty').style.display='none';
-    var div=document.createElement('div');div.style.cssText='background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:10px';
-    div.innerHTML='<span style="font-size:11px;color:#8A7A6A;font-weight:800">YOU • GUEST</span><br><b style="font-size:13px">'+name+'</b><p style="color:var(--muted);font-size:12px;margin-top:2px">'+msg+'</p>';
-    document.getElementById('guestList').prepend(div);
-    document.getElementById('guestName').value='';document.getElementById('guestMsg').value='';
-  }
+function toggleMode(){document.body.classList.toggle('light');document.getElementById('modeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀';try{localStorage.setItem('madg_mode',document.body.classList.contains('light')?'light':'dark');}catch(e){}}
+try{if(localStorage.getItem('madg_mode')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').textContent='🌙';}}catch(e){}
+var gSongs=[{file:"song1.mp3",title:"Song 1 — Palitan mo ng title",artist:"Artist"},{file:"song2.mp3",title:"Song 2 — Palitan mo ng title",artist:"Artist"},{file:"song3.mp3",title:"Song 3 — Palitan mo ng title",artist:"Artist"}];
+var gAudio=document.getElementById('gAudio'),gSource=document.getElementById('gSource'),gPlayBtn=document.getElementById('gPlayBtn'),gTitle=document.getElementById('gTitle'),gArtist=document.getElementById('gArtist'),gBar=document.getElementById('gBar');
+var playBtn=document.getElementById('playBtn'),progressBar=document.getElementById('progressBar'),currentTimeEl=document.getElementById('currentTime'),totalTimeEl=document.getElementById('totalTime'),songTitle=document.getElementById('songTitle'),songArtist=document.getElementById('songArtist'),nowPlayingLabel=document.getElementById('nowPlayingLabel'),songCount=document.getElementById('songCount'),muteBtn=document.getElementById('muteBtn');
+var gCurrent=0;
+function gUpdate(){gTitle.textContent=gSongs[gCurrent].title;gArtist.textContent=gSongs[gCurrent].artist;if(songTitle){songTitle.textContent=gSongs[gCurrent].title;songArtist.textContent=gSongs[gCurrent].artist+" • Tonet's Pick";nowPlayingLabel.textContent='NOW PLAYING • '+(gCurrent+1)+' / '+gSongs.length;songCount.textContent=(gCurrent+1)+' / '+gSongs.length;for(var i=0;i<3;i++){document.getElementById('pl-'+i).classList.toggle('active',i===gCurrent);}}}
+function gSave(){try{localStorage.setItem('madg_song',gCurrent);localStorage.setItem('madg_time',gAudio.currentTime);localStorage.setItem('madg_playing',gAudio.paused?'0':'1');}catch(e){}}
+function gLoad(i,a){gCurrent=(i+gSongs.length)%gSongs.length;gSource.src=gSongs[gCurrent].file;gAudio.load();gUpdate();gSave();if(progressBar)progressBar.style.width='0%';if(currentTimeEl)currentTimeEl.textContent='0:00';if(a)gAudio.play();}
+function gToggle(){if(gAudio.paused)gAudio.play();else gAudio.pause();gSave();}
+function gNext(){gLoad(gCurrent+1,true);}function gPrev(){gLoad(gCurrent-1,true);}
+function gSeek(e){var r=e.currentTarget.getBoundingClientRect();var p=(e.clientX-r.left)/r.width;if(gAudio.duration)gAudio.currentTime=p*gAudio.duration;}
+function gToggleMute(){gAudio.muted=!gAudio.muted;if(muteBtn)muteBtn.textContent=gAudio.muted?'🔇':'🔊';}
+function fmt(s){if(!s||isNaN(s))return'0:00';var m=Math.floor(s/60),ss=Math.floor(s%60);if(ss<10)ss='0'+ss;return m+':'+ss;}
+gAudio.addEventListener('loadedmetadata',function(){if(totalTimeEl)totalTimeEl.textContent=fmt(gAudio.duration);});
+gAudio.addEventListener('timeupdate',function(){if(gAudio.duration){var p=(gAudio.currentTime/gAudio.duration*100)+'%';gBar.style.width=p;if(progressBar)progressBar.style.width=p;if(currentTimeEl)currentTimeEl.textContent=fmt(gAudio.currentTime);}gSave();});
+gAudio.addEventListener('ended',function(){gNext();});
+gAudio.addEventListener('play',function(){gPlayBtn.textContent='⏸';if(playBtn)playBtn.textContent='⏸';gSave();});
+gAudio.addEventListener('pause',function(){gPlayBtn.textContent='▶';if(playBtn)playBtn.textContent='▶';gSave();});
+try{var s=localStorage.getItem('madg_song'),t=localStorage.getItem('madg_time'),p=localStorage.getItem('madg_playing');if(s!==null){gCurrent=parseInt(s);gSource.src=gSongs[gCurrent].file;gAudio.load();gUpdate();gAudio.addEventListener('loadedmetadata',function(){if(t)gAudio.currentTime=parseFloat(t);if(p==='1')gAudio.play();},{once:true});}else{gUpdate();}}catch(e){gUpdate();}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu'),b=document.querySelector('.menu-btn');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))m.classList.remove('open');});
+function addGuest(){var n=document.getElementById('guestName').value.trim(),msg=document.getElementById('guestMsg').value.trim();if(!n||!msg){alert('Lagyan mo muna ng name at message!');return;}document.getElementById('guestEmpty').style.display='none';var d=document.createElement('div');d.style.cssText='background:#0A0908;border:1px solid rgba(255,255,255,.12);padding:12px;border-radius:10px';d.innerHTML='<span style="font-size:11px;color:#8A7A6A;font-weight:800">YOU • GUEST</span><br><b style="font-size:13px">'+n+'</b><p style="color:#A99F94;font-size:12px;margin-top:2px">'+msg+'</p>';document.getElementById('guestList').prepend(d);document.getElementById('guestName').value='';document.getElementById('guestMsg').value='';}
 </script>
 </body>
 </html>
