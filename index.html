@@ -92,8 +92,8 @@
     </div>
   </div>
   <div class="strip"><div>EST. <b>2008</b></div></div>
-  </div>
-  <style>
+                                                                                                                                             </div>
+                                                                                                                                             <style>
   .loud{margin-top:28px;border:3px solid var(--text);background:var(--card)}
   .loud-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:3px solid var(--text);gap:12px}
   .loud-head b{font-family:Impact,sans-serif;font-size:20px;letter-spacing:1px;color:var(--text)}
@@ -119,16 +119,12 @@
   .hidden-challenge h3{font-family:Impact,sans-serif;font-size:26px;line-height:1;text-transform:uppercase}
   .hidden-challenge h3 span{color:var(--accent)}
   .hidden-challenge p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
-  .hidden-challenge .clues{margin-top:12px;display:flex;flex-direction:column;gap:6px}
-  .hidden-challenge .clues span{font-size:11px;border:1px solid var(--line2);padding:8px 10px;background:var(--bg)}
-  .hidden-challenge .clues span b{color:var(--accent)}
   .hidden-challenge .box{background:var(--bg);border:1px solid var(--accent);padding:16px}
   .hidden-challenge .box label{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--accent)}
   .hidden-challenge .box .q{font-family:Georgia,serif;font-size:16px;line-height:1.5;margin-top:8px}
   .hidden-challenge .box .q b{color:var(--accent)}
   .hidden-challenge .box input{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-size:13px;margin-top:10px;outline:none;text-transform:uppercase}
   .hidden-challenge .box button{width:100%;margin-top:10px;background:var(--accent);color:#0A0908;border:none;padding:12px;font-weight:900;font-size:11px;letter-spacing:1px;cursor:pointer}
-  .hidden-challenge .box .hint{font-size:11px;color:var(--faint);margin-top:8px;text-align:center}
   .hidden-challenge .box .result{font-size:12px;margin-top:10px;text-align:center;font-weight:800;display:none}
   .hidden-challenge .box .result.show{display:block}
   .pages{margin-top:28px;display:grid;grid-template-columns:1fr 1fr 1fr;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -150,7 +146,6 @@
   footer a{color:var(--text);font-weight:900;margin:0 8px}
   footer .big{font-family:Impact,sans-serif;font-size:32px;color:var(--text);letter-spacing:1px;margin-bottom:6px}
   footer .big span{color:var(--accent)}
-  footer .secret-link{display:inline-block;margin-top:12px;border:1px dashed var(--accent);color:var(--accent);padding:8px 14px;font-size:10px;font-weight:900;letter-spacing:1.5px}
   @media(min-width:768px) and (max-width:1024px){.pages{grid-template-columns:1fr 1fr}.hidden-challenge{grid-template-columns:1fr 1fr}.love{grid-template-columns:1fr 1fr}}
   @media(max-width:767px){.loud-head{flex-direction:column;align-items:flex-start}.arena{grid-template-columns:1fr}.arena button{border-right:none;border-bottom:3px solid var(--text)}.arena button:last-child{border-bottom:none}.hidden-challenge{grid-template-columns:1fr;padding:16px}.pages{grid-template-columns:1fr}.love{grid-template-columns:1fr}footer .big{font-size:26px}}
   @media(max-width:380px){.loud-body h3{font-size:28px}.arena-result h4{font-size:22px}}
@@ -176,8 +171,8 @@
   </div>
 
   <div class="hidden-challenge">
-    <div><h3>There Is A <span>Hidden Page.</span></h3><p>Not every door is linked on this site. One page is hidden on purpose. Crack the 3-part code and the door will open.</p><div class="clues"><span><b>Part 1:</b> Her favorite word for being alone — 8 letters</span><span><b>Part 2:</b> Her age — 2 numbers</span><span><b>Part 3:</b> Her dream job — 8 letters</span></div></div>
-    <div class="box"><label>CRACK THE CODE — 3 PARTS, NO SPACES</label><div class="q">Format: <b>WORD + AGE + JOB</b><br>Example: <b>XXXX + 00 + XXXX</b> — do not copy this, crack it yourself.</div><input id="secretAnswer" placeholder="Type the full code..."><button type="button" onclick="checkSecret()">UNLOCK THE HIDDEN PAGE →</button><div class="hint">Hint: All answers are in her intro and in The Arena above.</div><div class="result" id="secretResult"></div><a href="secret.html" style="display:block;text-align:center;margin-top:10px;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--accent)">ALREADY KNOW THE CODE? GO DIRECTLY TO SECRET.HTML →</a></div>
+    <div><h3>There Is A <span>Hidden Page.</span></h3><p>Not every door is listed here. One page is hidden. Find it if you can.</p></div>
+    <div class="box"><label>CRACK THE CODE</label><div class="q">Enter the code to unlock it.<br><b>No hints here.</b> Look around the site.</div><input id="secretAnswer" placeholder="Type the code..."><button type="button" onclick="checkSecret()">UNLOCK →</button><div class="result" id="secretResult"></div></div>
   </div>
 
   <div class="pages">
@@ -195,7 +190,7 @@
   </div>
 </div>
 
-<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a><br><a href="secret.html" class="secret-link">• SECRET PAGE — CLICK HERE •</a></footer>
+<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></footer>
 
 <script>
   function toggleMode(){
@@ -227,11 +222,11 @@
     var res=document.getElementById('secretResult');
     res.classList.add('show');
     if(v==='SOLITUDE17ENGINEER'){
-      res.textContent='Correct. Opening the hidden page...';
+      res.textContent='Correct. Opening...';
       res.style.color='#D9B36A';
       setTimeout(function(){window.location.href='secret.html';},800);
     } else {
-      res.textContent='Not quite. Check the 3 clues again — word + age + job, no spaces.';
+      res.textContent='Not quite. Try again.';
       res.style.color='#FF3B30';
     }
   }
