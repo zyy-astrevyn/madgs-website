@@ -19,7 +19,7 @@
   .top{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,9,8,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
   .top .brand{font-family:Impact,'Arial Black',sans-serif;font-size:19px;letter-spacing:1px;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .top .brand span{font-family:Arial,sans-serif;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#0A0908;background:var(--accent);padding:5px 7px}
-  .top nav{display:flex;gap:22px}.top nav a{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);padding-bottom:4px}
+  .top nav{display:flex;gap:22px}.top nav a{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);padding-bottom:4px;white-space:nowrap}
   .top nav a.active{color:var(--text);border-bottom:2px solid var(--accent)}
   .top .actions{display:flex;gap:8px;align-items:center}.top .actions a{font-size:12px;font-weight:900;background:var(--text);color:var(--bg);padding:10px 16px;letter-spacing:.5px;white-space:nowrap}
   .menu-btn{display:none!important}.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -131,10 +131,10 @@
 </div>
 <div class="top">
   <div class="brand">MADG'S <span>TONET</span></div>
-  <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
+  <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY & CONTACT</a></nav>
   <div class="actions"><a href="community.html#contact">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
 </div>
-<div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="community.html#contact">SAY HI</a></div>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY & CONTACT</a><a href="community.html#contact">SAY HI</a></div>
 <div class="wrap">
   <div class="hero">
     <div class="hero-left">
@@ -170,14 +170,14 @@
   <div class="pages">
     <a href="mil.html"><span class="num">MIL</span><h3>Broadcast + Photo</h3><p>LimPunto and Photography Challenge.</p><span class="go">OPEN →</span></a>
     <a href="emtech.html"><span class="num">EMTECH</span><h3>Scams To Wix</h3><p>6 activities. Each one taught me something real.</p><span class="go">OPEN →</span></a>
-    <a href="community.html"><span class="num">COMMUNITY</span><h3>My Seatmates</h3><p>My seatmates in STEM 12. Plus contact.</p><span class="go">OPEN →</span></a>
+    <a href="community.html"><span class="num">COMMUNITY & CONTACT</span><h3>My Seatmates</h3><p>My seatmates in STEM 12. Plus contact.</p><span class="go">OPEN →</span></a>
     <a href="gallery.html"><span class="num">GALLERY</span><h3>My Gallery</h3><p>Filter it. Click it. See the different sides.</p><span class="go">OPEN →</span></a>
     <a href="about.html"><span class="num">ABOUT</span><h3>About Tonet</h3><p>The full story, in her own words.</p><span class="go">OPEN →</span></a>
     <a href="community.html#contact"><span class="num">SAY HI</span><h3>Contact</h3><p>Message me. I reply when I am free.</p><span class="go">OPEN →</span></a>
   </div>
   <div class="love"><div><h3>What She <span>Loves</span></h3><p>Small things, big energy. Solving math equations. Watching reels and listening to music on Spotify.</p></div><div class="tags"><span>Solving Math</span><span>Reels</span><span>Spotify</span><span>Swimming</span><span>Cooking</span><span>Dancing</span><span>Singing</span><span>Volleyball</span><span>Badminton</span><span>Basketball</span><span>Chess</span></div></div>
 </div>
-<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="community.html#contact">Say Hi</a></footer>
+<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community & Contact</a><a href="community.html#contact">Say Hi</a></footer>
 <script>
   try{if(sessionStorage.getItem('madg_entered')==='1'){document.getElementById('gate').classList.add('hide');document.body.style.overflow='auto';}else{document.body.style.overflow='hidden';}}catch(e){document.body.style.overflow='hidden';}
   function enterSite(){try{sessionStorage.setItem('madg_entered','1');}catch(e){}document.getElementById('gate').classList.add('hide');document.body.style.overflow='auto';}
