@@ -32,7 +32,7 @@
   .hero-left h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.5vw,52px);line-height:1.12;margin-top:16px}
   .hero-left h1 b{font-family:Impact,'Arial Black',sans-serif;letter-spacing:0}
   .hero-left h1 u{text-decoration:none;border-bottom:4px solid var(--accent);padding-bottom:2px}
-  .intro-card{margin-top:16px;background:var(--card);border:1px solid var(--line2);border-left:4px solid var(--accent);padding:18px 18px 16px}
+  .intro-card{margin-top:16px;background:var(--card);border:1px solid var(--line2);border-left:4px solid var(--accent);padding:18px}
   .intro-card .label{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--accent)}
   .intro-card p{font-size:14px;line-height:1.85;color:var(--muted);margin-top:8px}
   .intro-card p b{color:var(--text)}
@@ -49,7 +49,7 @@
   .hero-right .frame{border:2px solid var(--accent);padding:10px;background:var(--card);transform:rotate(1.2deg);transition:.3s;box-shadow:0 18px 40px rgba(0,0,0,.45)}
   .hero-right .frame:hover{transform:rotate(0)}
   .hero-right img{width:100%;height:480px;object-fit:cover;display:block}
-  .hero-right .peek{position:absolute;top:18px;left:-8px;background:var(--accent);color:#0A0908;font-size:10px;font-weight:900;letter-spacing:1.5px;padding:8px 12px;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .hero-right .peek{position:absolute;top:18px;left:-8px;background:var(--accent);color:#0A0908;font-size:10px;font-weight:900;letter-spacing:1.5px;padding:8px 12px;transform:rotate(-3deg)}
   .hero-right .under{position:absolute;bottom:18px;left:18px;right:18px;background:var(--text);color:var(--bg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   .hero-right .under b{font-family:Impact,sans-serif;font-size:16px;line-height:1}.hero-right .under b span{font-family:Arial,sans-serif;font-size:11px;display:block;font-weight:400;margin-top:2px}
   .hero-right .under em{font-style:normal;background:var(--accent);color:#0A0908;font-size:10px;font-weight:900;padding:7px 9px;white-space:nowrap}
@@ -57,16 +57,52 @@
   .strip{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
   .strip div{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--muted)}
   .strip div b{color:var(--accent)}
+  @media(min-width:1025px){.hero-grid{grid-template-columns:1.08fr .92fr}}
+  @media(min-width:768px) and (max-width:1024px){.wrap{padding:0 22px}.hero-grid{grid-template-columns:1fr 1fr;gap:22px}.hero-left h1{font-size:38px}.hero-right img{height:400px}.hero-right .float{right:-4px}}
+  @media(max-width:767px){.top{height:56px}.top nav{display:none}.menu-btn{display:flex!important}.top .actions a{display:none}.top .brand{font-size:15px}.top .brand small{display:none}.wrap{padding:0 14px}.hero{padding-top:72px}.hero-bg-text{font-size:120px;top:52px}.hero-grid{grid-template-columns:1fr;gap:16px}.hero-left{order:2;text-align:center}.hero-left .welcome{margin:0 auto}.hero-left h1{font-size:30px;text-align:center}.intro-card{text-align:left}.hero-left .cta-row{justify-content:center}.hero-left .cta-row span{display:none}.hero-left .tiny{justify-content:center;text-align:center}.hero-left .tiny div{text-align:center}.hero-right{order:1}.hero-right img{height:300px}.hero-right .peek{left:8px;top:10px;font-size:9px}.hero-right .under{left:10px;right:10px;bottom:10px;padding:10px}.hero-right .float{display:none}.strip{justify-content:center;gap:8px;text-align:center}}
+  @media(max-width:380px){.hero-left h1{font-size:26px}.hero-right img{height:260px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">MADG'S <small>TONET</small></div>
+  <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
+  <div class="actions"><button onclick="toggleMode()" id="modeBtn" title="Light / Dark">☀</button><a href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()" style="background:var(--accent);color:#0A0908">☰</button></div>
+</div>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-bg-text">MADG</div>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <span class="welcome"><i></i>Come in — the door is open</span>
+        <h1>Hellooo! Welcome to <b>my <u>website!</u></b></h1>
+        <div class="intro-card">
+          <div class="label">A NOTE FROM TONET — READ THIS FIRST</div>
+          <p>Hellooo! Welcome to my website! I’m <b>Maria Antonette C. De Guzman</b> a 17-year-old student from <b>STEM 12 - J. Limpengco</b>. As an ambivert, I have many friends and my jolly, bubbly side definitely wins most of the time! But I also prefer to be alone sometimes since I truly enjoy my own company. For me, it’s <em>solitude, not being lonely.</em> This simple digital portofolio of mine shows a sneak peek of how I navigate life just being truly myself. So what are you waiting for? Hope in and let’s take a look around!</p>
+        </div>
+        <div class="cta-row"><a class="solid" href="about.html">TAKE A LOOK AROUND ↓</a><a href="gallery.html">GALLERY →</a><span>No rush. Stay a while.</span></div>
+        <div class="tiny"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM 12</b><span>J. LIMPENGCO</span></div><div><b>ENGINEER</b><span>MY GOAL</span></div></div>
+      </div>
+      <div class="hero-right">
+        <div class="frame"><img src="dp.jpg" alt="Tonet"><span class="peek">HI, COME IN —</span><div class="under"><b>TONET<span>Maria Antonette De Guzman</span></b><em>THIS IS ME</em></div></div>
+        <div class="float">WARM AT FIRST.<br>BOLD WHEN IT COUNTS.</div>
+      </div>
+    </div>
+  </div>
+  <div class="strip"><div>EST. <b>2008</b></div><div>BASED IN <b>PHILIPPINES</b></div><div>MOOD <b>WARM + BOLD</b></div><div>STATUS <b>OPEN FOR HI</b></div></div>
+</div>
+<style>
   .loud{margin-top:28px;border:3px solid var(--text);background:var(--card)}
   .loud-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:3px solid var(--text);gap:12px}
-  .loud-head b{font-family:Impact,sans-serif;font-size:20px;letter-spacing:1px}
-  .loud-head b span{color:var(--accent)}
+  .loud-head b{font-family:Impact,sans-serif;font-size:20px;letter-spacing:1px;color:var(--text)}
   .loud-head span{font-size:10px;font-weight:900;letter-spacing:2px;background:var(--accent);color:#0A0908;padding:6px 10px;white-space:nowrap}
   .loud-body{padding:22px 18px}
   .loud-body h3{font-family:Impact,sans-serif;font-size:clamp(30px,5vw,52px);line-height:.95;text-transform:uppercase}
   .loud-body h3 i{font-style:normal;color:var(--accent)}
   .loud-body p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px;max-width:680px}
-  .arena{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:3px solid var(--text);margin-top:22px;background:var(--bg);box-sizing:border-box}
+  .arena{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:3px solid var(--text);margin-top:22px;background:var(--bg);box-sizing:border-box;width:100%}
   .arena button{border:none;border-right:3px solid var(--text);background:transparent;color:var(--text);padding:18px 14px;cursor:pointer;font-family:inherit;text-align:left;box-sizing:border-box;min-width:0}
   .arena button:last-child{border-right:none}
   .arena button b{font-family:Impact,sans-serif;font-size:18px;display:block;letter-spacing:.5px}
@@ -114,100 +150,21 @@
   footer a{color:var(--text);font-weight:900;margin:0 8px}
   footer .big{font-family:Impact,sans-serif;font-size:32px;color:var(--text);letter-spacing:1px;margin-bottom:6px}
   footer .big span{color:var(--accent)}
-  @media(min-width:1025px){
-    .hero-grid{grid-template-columns:1.08fr .92fr}
-    .pages{grid-template-columns:1fr 1fr 1fr}
-  }
-  @media(min-width:768px) and (max-width:1024px){
-    .wrap{padding:0 22px}
-    .hero-grid{grid-template-columns:1fr 1fr;gap:22px}
-    .hero-left h1{font-size:38px}
-    .hero-right img{height:400px}
-    .hero-right .float{right:-4px}
-    .pages{grid-template-columns:1fr 1fr}
-    .hidden-challenge{grid-template-columns:1fr 1fr}
-    .love{grid-template-columns:1fr 1fr}
-    .strip{justify-content:center}
-  }
-  @media(max-width:767px){
-    .top{height:56px}.top nav{display:none}.menu-btn{display:flex!important}
-    .top .actions a{display:none}
-    .top .brand{font-size:15px}.top .brand small{display:none}
-    .wrap{padding:0 14px}
-    .hero{padding-top:72px}
-    .hero-bg-text{font-size:120px;top:52px}
-    .hero-grid{grid-template-columns:1fr;gap:16px}
-    .hero-left{order:2;text-align:center}
-    .hero-left .welcome{margin:0 auto}
-    .hero-left h1{font-size:30px;text-align:center}
-    .intro-card{text-align:left}
-    .hero-left .cta-row{justify-content:center}
-    .hero-left .cta-row span{display:none}
-    .hero-left .tiny{justify-content:center;text-align:center}
-    .hero-left .tiny div{text-align:center}
-    .hero-right{order:1}
-    .hero-right img{height:300px}
-    .hero-right .peek{left:8px;top:10px;font-size:9px}
-    .hero-right .under{left:10px;right:10px;bottom:10px;padding:10px}
-    .hero-right .float{display:none}
-    .strip{justify-content:center;gap:8px;text-align:center}
-    .loud-head{flex-direction:column;align-items:flex-start}
-    .arena{grid-template-columns:1fr}
-    .arena button{border-right:none;border-bottom:3px solid var(--text)}
-    .arena button:last-child{border-bottom:none}
-    .hidden-challenge{grid-template-columns:1fr;padding:16px}
-    .pages{grid-template-columns:1fr}
-    .love{grid-template-columns:1fr}
-    footer .big{font-size:26px}
-  }
-  @media(max-width:380px){
-    .hero-left h1{font-size:26px}
-    .hero-right img{height:260px}
-    .loud-body h3{font-size:28px}
-    .arena-result h4{font-size:22px}
-  }
+  @media(min-width:768px) and (max-width:1024px){.pages{grid-template-columns:1fr 1fr}.hidden-challenge{grid-template-columns:1fr 1fr}.love{grid-template-columns:1fr 1fr}}
+  @media(max-width:767px){.loud-head{flex-direction:column;align-items:flex-start}.arena{grid-template-columns:1fr}.arena button{border-right:none;border-bottom:3px solid var(--text)}.arena button:last-child{border-bottom:none}.hidden-challenge{grid-template-columns:1fr;padding:16px}.pages{grid-template-columns:1fr}.love{grid-template-columns:1fr}footer .big{font-size:26px}}
+  @media(max-width:380px){.loud-body h3{font-size:28px}.arena-result h4{font-size:22px}}
 </style>
-</head>
-<body>
-<div class="top">
-  <div class="brand">MADG'S <small>TONET</small></div>
-  <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
-  <div class="actions"><button onclick="toggleMode()" id="modeBtn" title="Light / Dark">☀</button><a href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()" style="background:var(--accent);color:#0A0908">☰</button></div>
-</div>
-<div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
 
 <div class="wrap">
-  <div class="hero">
-    <div class="hero-bg-text">MADG</div>
-    <div class="hero-grid">
-      <div class="hero-left">
-        <span class="welcome"><i></i>Come in — the door is open</span>
-        <h1>Hellooo! Welcome to <b>my <u>website!</u></b></h1>
-        <div class="intro-card">
-          <div class="label">A NOTE FROM TONET — READ THIS FIRST</div>
-          <p>Hellooo! Welcome to my website! I’m <b>Maria Antonette C. De Guzman</b> a 17-year-old student from <b>STEM 12 - J. Limpengco</b>. As an ambivert, I have many friends and my jolly, bubbly side definitely wins most of the time! But I also prefer to be alone sometimes since I truly enjoy my own company. For me, it’s <em>solitude, not being lonely.</em> This simple digital portofolio of mine shows a sneak peek of how I navigate life just being truly myself. So what are you waiting for? Hope in and let’s take a look around!</p>
-        </div>
-        <div class="cta-row"><a class="solid" href="about.html">TAKE A LOOK AROUND ↓</a><a href="gallery.html">GALLERY →</a><span>No rush. Stay a while.</span></div>
-        <div class="tiny"><div><b>17</b><span>YEARS OLD</span></div><div><b>STEM 12</b><span>J. LIMPENGCO</span></div><div><b>ENGINEER</b><span>MY GOAL</span></div></div>
-      </div>
-      <div class="hero-right">
-        <div class="frame"><img src="dp.jpg" alt="Tonet"><span class="peek">HI, COME IN —</span><div class="under"><b>TONET<span>Maria Antonette De Guzman</span></b><em>THIS IS ME</em></div></div>
-        <div class="float">WARM AT FIRST.<br>BOLD WHEN IT COUNTS.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="strip"><div>EST. <b>2008</b></div><div>BASED IN <b>PHILIPPINES</b></div><div>MOOD <b>WARM + BOLD</b></div><div>STATUS <b>OPEN FOR HI</b></div></div>
-
   <div class="loud">
-    <div class="loud-head"><b>THE <span>ARENA</span></b><span>TRY ME</span></div>
+    <div class="loud-head"><b>THE ARENA</b><span>PICK ONE</span></div>
     <div class="loud-body">
       <h3>Pick One.<br><i>I Will Show You.</i></h3>
       <p>Choose a topic and see how she handles it. This is where the quiet part ends.</p>
       <div class="arena">
-        <button onclick="pickArena(0,this)"><b>MATH</b><span>Solving equations. Her favorite.</span></button>
-        <button onclick="pickArena(1,this)"><b>SPORTS</b><span>Volleyball. Badminton. Basketball. Chess.</span></button>
-        <button onclick="pickArena(2,this)"><b>GOAL</b><span>What she is fighting for.</span></button>
+        <button type="button" onclick="pickArena(0,this)"><b>MATH</b><span>Solving equations. Her favorite.</span></button>
+        <button type="button" onclick="pickArena(1,this)"><b>SPORTS</b><span>Volleyball. Badminton. Basketball. Chess.</span></button>
+        <button type="button" onclick="pickArena(2,this)"><b>GOAL</b><span>What she is fighting for.</span></button>
       </div>
       <div class="arena-result" id="arenaResult">
         <div class="label" id="arenaLabel">THE ARENA — MATH</div>
@@ -219,7 +176,7 @@
 
   <div class="hidden-challenge">
     <div><h3>There Is A <span>Hidden Page.</span></h3><p>Not every door is linked on this site. One page is hidden on purpose. Crack the 3-part code and the door will open.</p><div class="clues"><span><b>Part 1:</b> Her favorite word for being alone — 8 letters</span><span><b>Part 2:</b> Her age — 2 numbers</span><span><b>Part 3:</b> Her dream job — 8 letters</span></div></div>
-    <div class="box"><label>CRACK THE CODE — 3 PARTS, NO SPACES</label><div class="q">Format: <b>WORD + AGE + JOB</b><br>Example: SOLITUDE17ENGINEER</div><input id="secretAnswer" placeholder="Type the full code..."><button onclick="checkSecret()">UNLOCK THE HIDDEN PAGE →</button><div class="hint">Hint: All answers are in her intro and in The Arena.</div><div class="result" id="secretResult"></div></div>
+    <div class="box"><label>CRACK THE CODE — 3 PARTS, NO SPACES</label><div class="q">Format: <b>WORD + AGE + JOB</b><br>Example: <b>XXXX + 00 + XXXX</b> — do not copy this, crack it yourself.</div><input id="secretAnswer" placeholder="Type the full code..."><button type="button" onclick="checkSecret()">UNLOCK THE HIDDEN PAGE →</button><div class="hint">Hint: All answers are in her intro and in The Arena above.</div><div class="result" id="secretResult"></div></div>
   </div>
 
   <div class="pages">
@@ -237,16 +194,48 @@
   </div>
 </div>
 
-<footer>
-  <div class="big">MADG'S <span>WEBSITE</span></div>
-  © 2026 Maria Antonette C. De Guzman • All Rights Reserved
-  <br><br>
-  <a href="about.html">About</a>
-  <a href="mil.html">MIL</a>
-  <a href="emtech.html">EmTech</a>
-  <a href="gallery.html">Gallery</a>
-  <a href="community.html">Community</a>
-  <a href="contact.html">Contact</a>
-  <br><br>
-  <a href="secret.html" style="color:var(--muted);font-weight:400;font-size:10px">• secret</a>
-                                                                            </footer>
+<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a><br><br><a href="secret.html" style="color:var(--muted);font-weight:400;font-size:10px">• secret</a></footer>
+
+<script>
+  function toggleMode(){
+    document.body.classList.toggle('light');
+    document.getElementById('modeBtn').textContent = document.body.classList.contains('light') ? '🌙' : '☀';
+    try{localStorage.setItem('madg_mode', document.body.classList.contains('light') ? 'light' : 'dark');}catch(e){}
+  }
+  try{if(localStorage.getItem('madg_mode')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').textContent='🌙';}}catch(e){}
+  function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+  document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.top'))m.classList.remove('open');});
+  var arenaData=[
+    {label:"THE ARENA — MATH",title:"Give Me A Hard Problem.",text:"I love solving math equations. It calms me. While others get stressed, I get focused. That is my kind of quiet — and my kind of power."},
+    {label:"THE ARENA — SPORTS",title:"I Do Not Back Down.",text:"Volleyball. Badminton. Basketball. Chess. I play them all. I may not be the best at one, but I will fight in every single one. Jack-of-all-trades is not a weakness. It is how I play."},
+    {label:"THE ARENA — GOAL",title:"I Am Fighting For My Parents.",text:"My goal is to become a successful engineer to repay my parents for all their sacrifices. That is why I do not give up. That is what I am fighting for."}
+  ];
+  function pickArena(i,btn){
+    var all=document.querySelectorAll('.arena button');
+    for(var k=0;k<all.length;k++){all[k].classList.remove('active');}
+    btn.classList.add('active');
+    var r=document.getElementById('arenaResult');
+    document.getElementById('arenaLabel').textContent=arenaData[i].label;
+    document.getElementById('arenaTitle').textContent=arenaData[i].title;
+    document.getElementById('arenaText').textContent=arenaData[i].text;
+    r.classList.add('show');
+  }
+  function checkSecret(){
+    var input=document.getElementById('secretAnswer');
+    var v=input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    var res=document.getElementById('secretResult');
+    res.classList.add('show');
+    if(v==='SOLITUDE17ENGINEER'){
+      res.textContent='Correct. Opening the hidden page...';
+      res.style.color='#D9B36A';
+      setTimeout(function(){window.location.href='secret.html';},800);
+    } else {
+      res.textContent='Not quite. Check the 3 clues again — word + age + job, no spaces.';
+      res.style.color='#FF3B30';
+    }
+  }
+  var secretInput=document.getElementById('secretAnswer');
+  if(secretInput){secretInput.addEventListener('keydown',function(e){if(e.key==='Enter')checkSecret();});}
+</script>
+</body>
+</html>
