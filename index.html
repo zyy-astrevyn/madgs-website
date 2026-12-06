@@ -23,17 +23,16 @@
   .top{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,9,8,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
   .top .brand{font-family:Impact,'Arial Black',sans-serif;font-size:19px;letter-spacing:1px;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .top .brand span{font-family:Arial,sans-serif;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#0A0908;background:var(--accent);padding:5px 7px}
-  .top nav{display:flex;gap:24px}
+  .top nav{display:flex;gap:22px}
   .top nav a{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);padding-bottom:4px}
   .top nav a.active{color:var(--text);border-bottom:2px solid var(--accent)}
   .top .actions{display:flex;gap:8px;align-items:center}
   .top .actions a{font-size:12px;font-weight:900;background:var(--text);color:var(--bg);padding:10px 16px;letter-spacing:.5px;white-space:nowrap}
-  .top .actions a:hover{background:var(--accent);color:#0A0908}
   .menu-btn{display:none!important}
   .mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--line)}
   .mobile-menu.open{display:block}.mobile-menu a{display:block;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
   .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-  .hero{padding:92px 0 36px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .hero{padding:104px 0 36px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
   .hero-left .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);color:var(--accent);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px;max-width:100%}
   .hero-left .pill i{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0}
   .hero-left h1{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(52px,6vw,84px);line-height:.92;letter-spacing:-1px;margin-top:16px;text-transform:uppercase}
@@ -64,7 +63,7 @@
   .hero-right .float{position:absolute;top:14px;right:14px;z-index:2;background:var(--accent);color:#0A0908;font-size:9px;font-weight:900;letter-spacing:1.5px;padding:7px 10px}
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;text-align:center;font-size:11px;letter-spacing:3px;font-weight:800;color:var(--muted)}
   .strip b{color:var(--accent)}
-  @media(min-width:768px) and (max-width:1024px){.wrap{padding:0 20px}.hero{gap:28px;padding:104px 0 36px}.hero-left h1{font-size:56px}.hero-right .img-wrap{aspect-ratio:4/5}}
+  @media(min-width:768px) and (max-width:1024px){.wrap{padding:0 20px}.hero{gap:28px;padding:96px 0 32px}.hero-left h1{font-size:56px}.hero-right .img-wrap{aspect-ratio:4/5}}
   @media(max-width:767px){
     .top{height:58px;padding:0 14px}
     .top nav{display:none}
@@ -73,7 +72,7 @@
     .top .brand{font-size:17px}
     .wrap{padding:0 16px}
     .hero{display:flex;flex-direction:column;padding:76px 0 28px;gap:22px}
-    .hero-left{order:2;width:100%;text-align:left}
+    .hero-left{order:2;width:100%}
     .hero-right{order:1;width:100%;max-width:520px;margin:0 auto}
     .hero-right:before{display:none}
     .hero-right .img-wrap{aspect-ratio:1/1;border-radius:4px}
@@ -92,20 +91,13 @@
     .gate h1{font-size:56px}
     .gate p{font-size:14px}
   }
-  @media(max-width:380px){
-    .hero-left h1{font-size:38px}
-    .hero-right .img-wrap{aspect-ratio:1/1}
-    .hero-left .meta div b{font-size:18px}
-    .hero-left .meta div span{font-size:8px}
-    .top .brand{font-size:15px}
-    .top .brand span{display:none}
-  }
+  @media(max-width:380px){.hero-left h1{font-size:38px}.hero-right .img-wrap{aspect-ratio:1/1}.hero-left .meta div b{font-size:18px}.hero-left .meta div span{font-size:8px}.top .brand{font-size:15px}.top .brand span{display:none}}
 </style>
 </head>
 <body>
 <div class="gate" id="gate">
   <div class="gate-inner">
-    <div class="small">MADG'S WEBSITE — EST. 2008</div>
+    <div class="small">MADG'S WEBSITE — STEM 12 • J. LIMPENGCO</div>
     <h1>Welcome.<br><span>Come In.</span></h1>
     <p>This is Tonet's space. Clean, warm, and a little bold.<br>Take your time. Look around. Stay a while.</p>
     <button type="button" onclick="enterSite()">ENTER →</button>
@@ -116,9 +108,9 @@
 <div class="top">
   <div class="brand">MADG'S <span>TONET</span></div>
   <nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
-  <div class="actions"><a href="contact.html">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
+  <div class="actions"><a href="community.html#contact">SAY HI →</a><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
 </div>
-<div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="contact.html">CONTACT</a></div>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY</a><a href="community.html#contact">SAY HI</a></div>
 
 <div class="wrap">
   <div class="hero">
@@ -131,9 +123,9 @@
     </div>
     <div class="hero-right"><span class="float">WARM + BOLD</span><div class="img-wrap"><img src="dp.jpg" alt="Tonet"></div><div class="under"><b>TONET<span>MARIA ANTONETTE DE GUZMAN</span></b><em>THIS IS ME</em></div></div>
   </div>
-  <div class="strip">EST. <b>2008</b></div>
-                                                                                                                                                                                           </div>
-                                                                                                                                                                                           <style>
+  <div class="strip">STEM 12 • J. LIMPENGCO • <b>2026</b></div>
+</div>
+<style>
   .section{padding:44px 0 0}
   .section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px;gap:16px}
   .section-head h2{font-family:Impact,sans-serif;font-size:36px;line-height:.95;text-transform:uppercase;letter-spacing:.5px}
@@ -159,7 +151,6 @@
   .arena-result .label{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--accent)}
   .arena-result h4{font-family:Impact,sans-serif;font-size:22px;line-height:1.1;margin-top:8px;text-transform:uppercase}
   .arena-result p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:8px}
-  .arena-result p b{color:var(--text)}
   .vibe{margin-top:44px;border:1px solid var(--line);background:var(--card);padding:24px}
   .vibe h3{font-family:Impact,sans-serif;font-size:30px;line-height:.95;text-transform:uppercase}
   .vibe h3 span{color:var(--accent)}
@@ -232,12 +223,7 @@
     footer .big{font-size:22px}
     footer{padding:20px 0 26px}
   }
-  @media(max-width:380px){
-    .arena-body h3{font-size:24px}
-    .section-head h2{font-size:26px}
-    .vibe h3{font-size:22px}
-    .hidden h3{font-size:22px}
-  }
+  @media(max-width:380px){.arena-body h3{font-size:24px}.section-head h2{font-size:26px}.vibe h3{font-size:22px}.hidden h3{font-size:22px}}
 </style>
 
 <div class="wrap">
@@ -282,26 +268,34 @@
   <div class="pages">
     <a href="mil.html"><span class="num">MIL</span><h3>Broadcast + Photo</h3><p>LimPunto and Photography Challenge.</p><span class="go">OPEN →</span></a>
     <a href="emtech.html"><span class="num">EMTECH</span><h3>Scams To Wix</h3><p>6 activities. Each one taught me something real.</p><span class="go">OPEN →</span></a>
-    <a href="community.html"><span class="num">COMMUNITY</span><h3>My Circle</h3><p>The people around me. Plus a shoutout wall.</p><span class="go">OPEN →</span></a>
+    <a href="community.html"><span class="num">COMMUNITY</span><h3>My Seatmates</h3><p>My seatmates in STEM 12. Plus contact.</p><span class="go">OPEN →</span></a>
     <a href="gallery.html"><span class="num">GALLERY</span><h3>My Gallery</h3><p>Filter it. Click it. See the different sides.</p><span class="go">OPEN →</span></a>
     <a href="about.html"><span class="num">ABOUT</span><h3>About Tonet</h3><p>The full story, in her own words.</p><span class="go">OPEN →</span></a>
-    <a href="contact.html"><span class="num">CONTACT</span><h3>Say Hi</h3><p>Message me. I reply when I am free.</p><span class="go">OPEN →</span></a>
+    <a href="community.html#contact"><span class="num">SAY HI</span><h3>Contact</h3><p>Message me. I reply when I am free.</p><span class="go">OPEN →</span></a>
   </div>
 
   <div class="love">
-    <div><h3>What She <span>Loves</span></h3><p>Small things, big energy. A little bit of everything — that is the point.</p></div>
+    <div><h3>What She <span>Loves</span></h3><p>Small things, big energy. A little bit of everything — that is the point. Solving math equations. Watching reels and listening to music on Spotify.</p></div>
     <div class="tags"><span>Solving Math</span><span>Reels</span><span>Spotify</span><span>Swimming</span><span>Cooking</span><span>Dancing</span><span>Singing</span><span>Volleyball</span><span>Badminton</span><span>Basketball</span><span>Chess</span></div>
   </div>
 </div>
 
-<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></footer>
+<footer><div class="big">MADG'S <span>WEBSITE</span></div>© 2026 Maria Antonette C. De Guzman • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="community.html#contact">Say Hi</a></footer>
 
 <script>
+  try{
+    if(sessionStorage.getItem('madg_entered')==='1'){
+      document.getElementById('gate').classList.add('hide');
+      document.body.style.overflow='auto';
+    } else {
+      document.body.style.overflow='hidden';
+    }
+  }catch(e){document.body.style.overflow='hidden';}
   function enterSite(){
+    try{sessionStorage.setItem('madg_entered','1');}catch(e){}
     document.getElementById('gate').classList.add('hide');
     document.body.style.overflow='auto';
   }
-  document.body.style.overflow='hidden';
   function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
   document.addEventListener('click',function(e){var m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.top'))m.classList.remove('open');});
   var arenaData=[
@@ -373,4 +367,4 @@
   if(secretInput){secretInput.addEventListener('keydown',function(e){if(e.key==='Enter')checkSecret();});}
 </script>
 </body>
-  </html>
+</html>
